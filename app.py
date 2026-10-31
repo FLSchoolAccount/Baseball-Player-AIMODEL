@@ -6,6 +6,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 import model_updates as dl
+from rating_display import prepare_rating_display, format_ovr_change
 
 st.set_page_config(page_title="Baseball Player Ratings", layout="wide")
 YEARS = list(range(1990, 2025))
@@ -54,11 +55,11 @@ def render_home():
     col5, _ = st.columns(2)
     with col1:
         st.subheader("Pitcher Ratings")
-        st.write("Predict OVR and Potential for pitchers in any season.")
+        st.write("Compare preseason predictions with end-of-season pitcher ratings.")
         st.button("Open Pitcher Ratings", key="open_pitchers", on_click=go_to, args=("pitchers",))
     with col2:
         st.subheader("Hitter Ratings")
-        st.write("Predict OVR, Projected OVR, and Potential for a team's hitters.")
+        st.write("Compare preseason predictions with end-of-season hitter ratings and future projections.")
         st.button("Open Hitter Ratings", key="open_hitters", on_click=go_to, args=("hitters",))
     with col3:
         st.subheader("Pitcher Salary & Contracts")
@@ -66,7 +67,7 @@ def render_home():
         st.button("Open Salary & Contracts", key="open_salary", on_click=go_to, args=("salary",))
     with col4:
         st.subheader("Player OVR History")
-        st.write("Look up a hitter's Formula OVR across seasons.")
+        st.write("Look up a hitter's End-of-Season OVR across seasons.")
         st.button("Open Player History", key="open_history", on_click=go_to, args=("history",))
     with col5:
         st.subheader("Build Your Lineup (Minigame)")
@@ -74,14 +75,24 @@ def render_home():
         st.button("Play Build Your Lineup", key="open_game", on_click=go_to, args=("game",), type="primary")
 
 
+def rating_explanation():
+    st.caption(
+        "Preseason OVR is the model forecast using previous-season inputs. End-of-Season OVR "
+        "is the formula rating calculated from the selected season's actual statistics. "
+        "OVR Change = End-of-Season OVR minus Preseason OVR: +6 means six points above "
+        "the forecast, not necessarily six points of improvement from last year."
+    )
+
+
 def render_pitchers():
     back_home_button()
-    st.header("Pitcher OVR & Potential")
+    st.header("Pitcher Preseason & End-of-Season Ratings")
     st.write(
         "Trains separate random forests on up to 10 prior seasons, using only labels "
-        "available before the selected year. OVR uses previous-season stats; Potential "
-        "estimates the best qualifying Formula OVR from the selected year through 3 years later."
+        "available before the selected year. Potential estimates the best qualifying "
+        "formula rating from the selected year through 3 years later."
     )
+    rating_explanation()
     pitcher_year = st.selectbox("Year", YEARS, index=len(YEARS) - 1, key="pitcher_year")
     if st.button("Build Pitcher Ratings", type="primary", key="build_pitchers"):
         with st.spinner(f"Training models and building {pitcher_year} pitcher ratings..."):
@@ -93,13 +104,13 @@ def render_pitchers():
                 st.error(f"Could not build pitcher ratings for {pitcher_year}: {error}")
                 st.session_state.pop("pitcher_df", None)
     if "pitcher_df" in st.session_state:
-        pdf = st.session_state["pitcher_df"]
+        pdf = prepare_rating_display(st.session_state["pitcher_df"])
         py = st.session_state["pitcher_df_year"]
         st.success(f"Built {len(pdf):,} pitcher ratings for {py}.")
-        st.dataframe(pdf, use_container_width=True, height=420)
+        st.dataframe(pdf.style.format({"OVR Change": format_ovr_change}), use_container_width=True, height=420)
         col1, col2 = st.columns(2)
         with col1:
-            fig = px.histogram(pdf, x="OVR", nbins=30, title=f"{py} Pitcher OVR Distribution")
+            fig = px.histogram(pdf, x="Preseason OVR", nbins=30, title=f"{py} Pitcher Preseason OVR Distribution")
             st.plotly_chart(fig, use_container_width=True)
         with col2:
             fig = px.histogram(pdf, x="Potential", nbins=30, title=f"{py} Pitcher Potential Distribution")
@@ -110,18 +121,15 @@ def render_pitchers():
 
 def render_hitters():
     back_home_button()
-    st.header("Hitter OVR, Projected OVR & Potential")
-    st.write(
-        "Pick a year, then a team, to build ratings for qualified hitters "
-        "(non-pitchers with more than 70 games played)."
-    )
+    st.header("Hitter Preseason & End-of-Season Ratings")
+    st.write("Pick a year, then a team, to build ratings for qualified hitters (non-pitchers with more than 70 games played).")
+    rating_explanation()
     st.caption(
-        "OVR predicts the selected season from prior-season stats; Projected OVR predicts "
-        "the following season from those same inputs. Potential estimates the best qualifying "
-        "Formula OVR over the next 3 seasons. Models use separate historical samples and "
+        "Projected OVR predicts the following season from the same previous-season inputs, "
+        "not from the selected season's final stats. Potential estimates the best qualifying "
+        "formula rating over the next 3 seasons. Models use separate historical samples and "
         "pre-season label cutoffs. Prior-year AB gently weights training examples (0.90-1.10); "
-        "it is not a guaranteed rating bonus. Formula OVR no longer rewards fielding errors. "
-        "Missing future qualifying seasons are not treated as zero ratings."
+        "it is not a guaranteed rating bonus. Missing future qualifying seasons are not zero ratings."
     )
     hitter_year = st.selectbox("Year", YEARS, index=len(YEARS) - 1, key="hitter_year")
     team_options = ["All teams"]
@@ -146,13 +154,13 @@ def render_hitters():
                 st.error(f"Could not build hitter ratings: {error}")
                 st.session_state.pop("hitter_df", None)
     if "hitter_df" in st.session_state:
-        hdf = st.session_state["hitter_df"]
+        hdf = prepare_rating_display(st.session_state["hitter_df"])
         hy = st.session_state["hitter_df_year"]
         ht = st.session_state["hitter_df_team"]
         st.success(f"Built {len(hdf):,} hitter ratings for {ht} in {hy}.")
-        st.dataframe(hdf, use_container_width=True, height=420)
-        if "OPS" in hdf.columns and "OVR" in hdf.columns:
-            fig = px.scatter(hdf, x="OPS", y="OVR", hover_data=["Name", "Team"], title=f"{hy} {ht} Hitters: OVR vs OPS")
+        st.dataframe(hdf.style.format({"OVR Change": format_ovr_change}), use_container_width=True, height=420)
+        if "OPS" in hdf.columns and "Preseason OVR" in hdf.columns:
+            fig = px.scatter(hdf, x="OPS", y="Preseason OVR", hover_data=["Name", "Team"], title=f"{hy} {ht} Hitters: Preseason OVR vs Actual Season OPS")
             st.plotly_chart(fig, use_container_width=True)
         csv_bytes = hdf.to_csv(index=False).encode("utf-8")
         st.download_button("Download hitter ratings as CSV", csv_bytes, f"hitter_ratings_{hy}_{ht}.csv", "text/csv")
@@ -162,7 +170,7 @@ def render_salary():
     back_home_button()
     st.header("Pitcher Salary & Contract-Length Projections")
     st.write(
-        "First builds pitcher OVR/Potential ratings for the selected year, "
+        "First builds pitcher preseason OVR/Potential ratings for the selected year, "
         "then trains a separate random forest on historical salary data to "
         "predict next-season salary and projected contract length."
     )
@@ -195,8 +203,8 @@ def render_salary():
 
 def render_history():
     back_home_button()
-    st.header("Player OVR History")
-    st.write("Look up a hitter's Formula OVR across seasons.")
+    st.header("Player End-of-Season OVR History")
+    st.write("Look up a hitter's formula-based End-of-Season OVR across seasons.")
     history_year = st.selectbox("Season to search up to", YEARS, index=len(YEARS) - 1, key="history_year")
     player_search = st.text_input("Player name contains", key="player_search", placeholder="e.g. Judge")
     if player_search:
@@ -214,10 +222,11 @@ def render_history():
                     if history_df.empty:
                         st.warning(f"No historical OVR data found for {chosen_name}.")
                     else:
+                        history_df = history_df.rename(columns={"Formula_OVR": "End-of-Season OVR"})
                         st.dataframe(history_df, use_container_width=True)
                         fig = go.Figure()
-                        fig.add_trace(go.Scatter(x=history_df["Season"], y=history_df["Formula_OVR"], mode="lines+markers", name="Formula OVR"))
-                        fig.update_layout(title=f"{chosen_name} OVR Progression", xaxis_title="Season", yaxis_title="OVR", yaxis_range=[69, 100])
+                        fig.add_trace(go.Scatter(x=history_df["Season"], y=history_df["End-of-Season OVR"], mode="lines+markers", name="End-of-Season OVR"))
+                        fig.update_layout(title=f"{chosen_name} End-of-Season OVR Progression", xaxis_title="Season", yaxis_title="End-of-Season OVR", yaxis_range=[69, 100])
                         st.plotly_chart(fig, use_container_width=True)
         except Exception as error:
             st.error(f"Could not search players: {error}")
