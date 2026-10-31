@@ -6,7 +6,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 import model_updates as dl
-from rating_display import prepare_rating_display, format_ovr_change
+from rating_display import prepare_rating_display, format_ovr_change, prepare_pitcher_display, PITCHER_DECIMAL_COLUMNS
 
 st.set_page_config(page_title="Baseball Player Ratings", layout="wide")
 YEARS = list(range(1990, 2025))
@@ -84,6 +84,13 @@ def rating_explanation():
     )
 
 
+@st.cache_data(show_spinner=False)
+def pitcher_team_options(year):
+    raw = pd.read_csv(dl.PITCHING_CSV_PATH, usecols=["yearID", "teamID"])
+    teams = raw.loc[raw["yearID"] == year, "teamID"].dropna().astype(str).str.strip()
+    return ["All teams"] + sorted(teams[teams != ""].unique().tolist())
+
+
 def render_pitchers():
     back_home_button()
     st.header("Pitcher Preseason & End-of-Season Ratings")
@@ -94,6 +101,18 @@ def render_pitchers():
     )
     rating_explanation()
     pitcher_year = st.selectbox("Year", YEARS, index=len(YEARS) - 1, key="pitcher_year")
+    try:
+        teams = pitcher_team_options(pitcher_year)
+    except Exception as error:
+        st.warning(f"Could not load team choices: {error}")
+        teams = ["All teams"]
+    pitcher_team = st.selectbox("Team", teams, key=f"pitcher_team_{pitcher_year}")
+    st.caption(
+        "Team selection filters the table, charts, and CSV, not model training. "
+        "Traded pitchers appear under each team they played for; statistics remain full-season totals. "
+        "Overall_ERA is the combined season rate; ERA may list separate team-stint rates joined by /. "
+        "IP uses decimal innings, not baseball's outs notation."
+    )
     if st.button("Build Pitcher Ratings", type="primary", key="build_pitchers"):
         with st.spinner(f"Training models and building {pitcher_year} pitcher ratings..."):
             try:
@@ -104,19 +123,28 @@ def render_pitchers():
                 st.error(f"Could not build pitcher ratings for {pitcher_year}: {error}")
                 st.session_state.pop("pitcher_df", None)
     if "pitcher_df" in st.session_state:
-        pdf = prepare_rating_display(st.session_state["pitcher_df"])
         py = st.session_state["pitcher_df_year"]
-        st.success(f"Built {len(pdf):,} pitcher ratings for {py}.")
-        st.dataframe(pdf.style.format({"OVR Change": format_ovr_change}), use_container_width=True, height=420)
+        if py != pitcher_year:
+            st.info("Click Build Pitcher Ratings to generate results for the selected year.")
+            return
+        pdf = prepare_pitcher_display(st.session_state["pitcher_df"], pitcher_team)
+        if pdf.empty:
+            st.info(f"No eligible pitchers with matching previous-season data for {pitcher_team} in {py}.")
+            return
+        st.success(f"Showing {len(pdf):,} pitcher ratings for {pitcher_team} in {py}.")
+        formats = {col: "{:.3f}" for col in PITCHER_DECIMAL_COLUMNS if col in pdf.columns}
+        formats["OVR Change"] = format_ovr_change
+        st.dataframe(pdf.style.format(formats, na_rep=""), use_container_width=True, height=420)
         col1, col2 = st.columns(2)
         with col1:
-            fig = px.histogram(pdf, x="Preseason OVR", nbins=30, title=f"{py} Pitcher Preseason OVR Distribution")
+            fig = px.histogram(pdf, x="Preseason OVR", nbins=30, title=f"{py} {pitcher_team} Pitcher Preseason OVR Distribution")
             st.plotly_chart(fig, use_container_width=True)
         with col2:
-            fig = px.histogram(pdf, x="Potential", nbins=30, title=f"{py} Pitcher Potential Distribution")
+            fig = px.histogram(pdf, x="Potential", nbins=30, title=f"{py} {pitcher_team} Pitcher Potential Distribution")
             st.plotly_chart(fig, use_container_width=True)
-        csv_bytes = pdf.to_csv(index=False).encode("utf-8")
-        st.download_button("Download pitcher ratings as CSV", csv_bytes, f"pitcher_ratings_{py}.csv", "text/csv")
+        csv_bytes = pdf.to_csv(index=False, float_format="%.3f").encode("utf-8")
+        team_label = "all_teams" if pitcher_team == "All teams" else pitcher_team
+        st.download_button("Download pitcher ratings as CSV", csv_bytes, f"pitcher_ratings_{py}_{team_label}.csv", "text/csv")
 
 
 def render_hitters():
