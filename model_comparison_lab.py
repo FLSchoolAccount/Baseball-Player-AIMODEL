@@ -2,6 +2,7 @@
 
 Run from the repository: python model_comparison_lab.py
 Optional: --tasks ops --first-test-year 2023 --last-test-year 2024 --trees 100
+Optional evaluation: --eval-filter previous-benchmarks (default: none)
 Dependencies: the existing numpy, pandas and scikit-learn packages.
 Each run creates a new timestamped directory, never overwriting previous results.
 """
@@ -73,14 +74,16 @@ def prepare(data_dir):
     return b, p, s, coverage
 
 
-def make_pairs(frame, features, target, mask, train_start):
+def make_pairs(frame, features, target, mask, train_start, outcome_benchmark=None):
     previous = frame.loc[mask, KEYS + ["Name"] + features].copy()
     previous["Input_Year"] = previous.yearID
     previous.yearID += 1
     previous = previous.rename(columns={c:"Prev_"+c for c in features})
     actual = frame[KEYS + [target]].rename(columns={target:"Actual"})
+    actual["Outcome_benchmark_eligible"] = True if outcome_benchmark is None else outcome_benchmark
     pairs = previous.merge(actual, on=KEYS, how="left", validate="one_to_one")
     pairs = pairs.loc[(pairs.yearID >= train_start) & ~pairs.yearID.isin([2020, 2021])].copy()
+    pairs["Outcome_benchmark_eligible"] = pairs["Outcome_benchmark_eligible"].eq(True)
     return pairs.replace([np.inf, -np.inf], np.nan)
 
 
@@ -118,7 +121,7 @@ def evaluate(pairs, features, baseline, task, years, trees, alpha):
                 values = np.clip(values, 0, 1)
             elif task == "ops":
                 values = np.clip(values, 0, None)
-            result = test[["playerID", "Name", "Input_Year", "yearID", "Actual"]].copy()
+            result = test[["playerID", "Name", "Input_Year", "yearID", "Actual", "Outcome_benchmark_eligible"]].copy()
             result["task"], result["model"] = task, name
             result["Predicted"] = values
             result["Error"] = result.Predicted-result.Actual
@@ -139,7 +142,12 @@ def run(args):
     outputs, cohorts = [], []
     for task in args.tasks:
         frame, features, target, mask, default_start = definitions[task]
-        pairs = make_pairs(frame, features, target, mask, args.train_start)
+        outcome_benchmark = None
+        if task == "ops":
+            outcome_benchmark = (frame.G > 70) & frame.POS.fillna("DH").ne("P")
+        elif task == "strikeouts":
+            outcome_benchmark = (frame.G >= 15) | (frame.GS >= 10)
+        pairs = make_pairs(frame, features, target, mask, args.train_start, outcome_benchmark)
         first = args.first_test_year if args.first_test_year is not None else default_start
         last = min(args.last_test_year or int(frame.yearID.max()), int(frame.yearID.max()))
         years = [y for y in range(first, last+1) if y not in [2020, 2021]]
@@ -147,16 +155,28 @@ def run(args):
         outputs.append(prediction)
         cohorts.append(cohort)
     predictions = pd.concat(outputs, ignore_index=True)
-    summary = predictions.groupby(["task", "model"], as_index=False).agg(MAE=("Absolute_Error", "mean"), Mean_signed_error=("Error", "mean"), Scored_player_seasons=("Actual", "size"))
+    eval_filter = getattr(args, "eval_filter", "none")
+    predictions["Evaluation_included"] = True
+    if eval_filter == "previous-benchmarks":
+        predictions["Evaluation_included"] = predictions.Outcome_benchmark_eligible | predictions.task.eq("salary")
+    scored = predictions.loc[predictions.Evaluation_included].copy()
+    cohort_report = pd.concat(cohorts, ignore_index=True)
+    included = scored.loc[scored.model == "Previous-season baseline"].groupby(["task", "yearID"]).size()
+    cohort_report["evaluation_rows"] = [int(included.get((row.task, row.year), 0)) for row in cohort_report.itertuples()]
+    cohort_report["evaluation_excluded_rows"] = cohort_report.scored_rows-cohort_report.evaluation_rows
+    cohort_report["evaluation_filter"] = eval_filter
+    summary = scored.groupby(["task", "model"], as_index=False).agg(MAE=("Absolute_Error", "mean"), Mean_signed_error=("Error", "mean"), Scored_player_seasons=("Actual", "size"))
     base = summary.loc[summary.model == "Previous-season baseline"].set_index("task").MAE
     summary["MAE_improvement_vs_baseline_pct"] = [100*(1-r.MAE/base[r.task]) if base[r.task] else np.nan for _, r in summary.iterrows()]
-    annual = predictions.groupby(["task", "yearID", "model"], as_index=False).agg(MAE=("Absolute_Error", "mean"), Mean_signed_error=("Error", "mean"), N=("Actual", "size"))
+    summary["Evaluation_filter"] = eval_filter
+    annual = scored.groupby(["task", "yearID", "model"], as_index=False).agg(MAE=("Absolute_Error", "mean"), Mean_signed_error=("Error", "mean"), N=("Actual", "size"))
+    annual["Evaluation_filter"] = eval_filter
     destination = args.output_dir / ("comparison_"+datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
     destination.mkdir(parents=True, exist_ok=False)
     predictions.to_csv(destination/"player_predictions.csv", index=False)
     summary.to_csv(destination/"summary.csv", index=False)
     annual.to_csv(destination/"by_year.csv", index=False)
-    pd.concat(cohorts, ignore_index=True).to_csv(destination/"cohort_coverage.csv", index=False)
+    cohort_report.to_csv(destination/"cohort_coverage.csv", index=False)
     config = {k:str(v) if isinstance(v, Path) else v for k,v in vars(args).items()}
     config.update(dataset_coverage=coverage, sklearn_version=sklearn.__version__, pandas_version=pd.__version__)
     config["input_sha256"] = {n:hashlib.sha256((args.data_dir/(n+".csv")).read_bytes()).hexdigest() for n in ["Batting", "Pitching", "Fielding", "People", "Salaries"]}
@@ -169,7 +189,14 @@ All learned preprocessing is fitted inside each training fold. 2020 and 2021 out
 Age is input year minus birth year, not exact July 1 age. Missing fielding position is treated as non-pitcher.
 OPS uses actual next-year batting components. Strikeout rate is SO/BFP, not K/9 or total strikeouts.
 Performance cohorts use prior AB >= 100 (non-pitcher) or prior IPouts >= 90 and BFP > 0 (pitcher).
-No target-year eligibility threshold is imposed, but undefined outcomes cannot be scored. See cohort_coverage.csv.
+Outcome eligibility never changes training, prior-season cohorts, features, or forecasts.
+--eval-filter none (default): score all defined outcomes as before.
+--eval-filter previous-benchmarks: score hitter outcomes only when G > 70 and primary POS != P; pitcher outcomes only when G >= 15 OR GS >= 10.
+These are outcome-season retrospective evaluation filters, not known-at-forecast eligibility.
+Salary scoring is unchanged by this option. Prior-season cohort thresholds remain unchanged.
+All scorable forecasts remain in player_predictions.csv with Outcome_benchmark_eligible and Evaluation_included flags.
+Summary/by-year metrics use Evaluation_included only. Missing outcomes remain unscored, never zero.
+Coverage scored_rows counts scorable rows before this optional filter; evaluation_rows and evaluation_excluded_rows show its effect.
 This evaluates observable rates and positive recorded salaries, not return-to-MLB, injury, retirement, or playing time.
 Salary rows with multiple records per player-year are excluded rather than assumed to be additive.
 Salary models learn log salary; exponentiation has no mean-bias correction and is not an expected-dollar estimate.
@@ -179,6 +206,7 @@ MAE is equally player-season weighted. Error = predicted - actual. Strikeout-rat
 The same model-specific settings and scored rows are used within each task. The experiment does not establish statistical significance.
 Once results guide model choices, these years are development data, not an untouched final test. Use nested chronological tuning and a separate final evaluation.
 """
+    notes += "\nSelected evaluation filter: " + eval_filter + "\n"
     (destination/"METHODS.txt").write_text(notes, encoding="utf-8")
     return summary, destination
 
@@ -188,6 +216,7 @@ def main():
     parser.add_argument("--data-dir", type=Path, default=Path(__file__).resolve().parent)
     parser.add_argument("--output-dir", type=Path, default=Path("comparison_results"))
     parser.add_argument("--tasks", nargs="+", choices=["ops", "strikeouts", "salary"], default=["ops", "strikeouts", "salary"])
+    parser.add_argument("--eval-filter", choices=["none", "previous-benchmarks"], default="none", help="Optional retrospective outcome-season scoring filter; never changes training or forecasts. Salary is unchanged.")
     parser.add_argument("--train-start", type=int, default=1991)
     parser.add_argument("--first-test-year", type=int)
     parser.add_argument("--last-test-year", type=int)
