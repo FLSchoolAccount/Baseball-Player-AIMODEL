@@ -19,6 +19,7 @@ MODEL_DESCRIPTIONS = {
     "marcel_residual_ridge": "Marcel projection plus a Ridge model of what Marcel misses.",
     "marcel_residual_hgb": "Marcel projection plus a gradient-boosting model of what Marcel misses.",
     "blend:A+B": "Average of the listed models, e.g. blend:ridge+marcel.",
+    "PlayerPerformanceModelv1": "Average of Ridge and the Marcel-style projection; where Marcel does not apply (counts, salary), Ridge and Random Forest.",
 }
 
 
@@ -98,6 +99,11 @@ class Blend(Model):
         return np.mean([m.predict(test, spec) for m in self.members], axis=0)
 
 
+def _player_performance_v1(name, opts):
+    from .player_performance_model import PlayerPerformanceModelv1
+    return PlayerPerformanceModelv1(name, opts)
+
+
 def build_model(name, opts=None):
     opts = opts or {}
     alpha, trees = opts.get("alpha", 10.0), opts.get("trees", 100)
@@ -121,6 +127,7 @@ def build_model(name, opts=None):
         "hgb_history": lambda: SklearnModel(name, hgb, history=True),
         "marcel_residual_ridge": lambda: MarcelResidual(name, ridge),
         "marcel_residual_hgb": lambda: MarcelResidual(name, hgb),
+        "PlayerPerformanceModelv1": lambda: _player_performance_v1(name, opts),
     }
     if name not in table:
         raise ValueError(f"Unknown model '{name}'. Available: {sorted(table)} or blend:A+B")
