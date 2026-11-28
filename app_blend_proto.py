@@ -1,8 +1,9 @@
-"""Streamlit prototype: PlayerPerformanceModelv1 blend forecasts with colored tables, graphs and error tables.
+"""Streamlit prototype: PlayerPerformanceModelv1 blend forecasts with colored tables, graphs, error tables and player career pages.
 The pitcher salary and contract code is unchanged from app.py."""
 import random
 import sys
 from pathlib import Path
+from urllib.parse import quote
 import numpy as np
 import pandas as pd
 import plotly.express as px
@@ -101,18 +102,22 @@ GREEN_RGB = (34, 160, 70)             # forecast equals Formula OVR
 YELLOW_RGB = (230, 167, 0)            # forecast below Formula OVR (underpredicted)
 BLUE_RGB = (30, 144, 255)             # forecast above Formula OVR (overpredicted)
 GRADIENT_RANGE = 10                   # rating points off at which the color is fully yellow or blue
+APP_URL = "https://playerprojectionaiprototype.streamlit.app"   # used to build player-page links
 
 
 @st.cache_resource(show_spinner=False)
 def _lab():
     tables, _ = run_lab.build_tables(str(APP_DIR))
-    bat = pd.read_csv(APP_DIR / "Batting.csv", usecols=["playerID", "yearID", "teamID", "AB"])
-    pit = pd.read_csv(APP_DIR / "Pitching.csv", usecols=["playerID", "yearID", "teamID", "IPouts"])
+    bat = pd.read_csv(APP_DIR / "Batting.csv", usecols=["playerID", "yearID", "stint", "teamID", "AB", "R", "RBI", "SB"])
+    pit = pd.read_csv(APP_DIR / "Pitching.csv", usecols=["playerID", "yearID", "stint", "teamID", "IPouts", "W", "L", "SV"])
+    people_cols = ["playerID", "nameFirst", "nameLast", "birthYear", "birthCountry", "debut", "finalGame", "bats", "throws"]
+    people = (pd.read_csv(APP_DIR / "People.csv", usecols=lambda c: c in people_cols)
+                .drop_duplicates("playerID").set_index("playerID"))
     hit_team = (bat.sort_values("AB", ascending=False).drop_duplicates(["playerID", "yearID"])
                    .rename(columns={"teamID": "Team"})[["playerID", "yearID", "Team"]])
     pit_team = (pit.sort_values("IPouts", ascending=False).drop_duplicates(["playerID", "yearID"])
                    .rename(columns={"teamID": "Team"})[["playerID", "yearID", "Team"]])
-    return {"tables": tables, "hit_team": hit_team, "pit_team": pit_team,
+    return {"tables": tables, "hit_team": hit_team, "pit_team": pit_team, "bat": bat, "pit": pit, "people": people,
             "last_year": int(tables["hitters"].yearID.max()), "pairs": {}, "targets": {}}
 
 
@@ -196,7 +201,7 @@ def collect(year, stat_tasks, ovr_task, potential_offsets):
 def long_errors(d, position, areas, weight):
     parts = []
     for area, (f, a) in areas.items():
-        part = pd.DataFrame({"Position": position, "Area": area, "Player": d.Name, "Team": d.Team,
+        part = pd.DataFrame({"Position": position, "Area": area, "playerID": d.playerID, "Player": d.Name, "Team": d.Team,
                              "Forecast": d[f], "Actual": d[a], "Weight": weight})
         part["Error"] = part.Forecast - part.Actual
         part["Abs error"] = part.Error.abs()
@@ -213,7 +218,7 @@ def hitter_board(year):
     w = collect(year, {"OPS": "ops", "HR": "home_runs"}, "ovr_hitter", (1, 2, 3))
     d = h.merge(w, on="playerID", how="inner")
     table = pd.DataFrame({
-        "Name": d.Name, "Team": d.Team, "Age": d.Age, "G": d.G, "AB": d.AB,
+        "playerID": d.playerID, "Name": d.Name, "Team": d.Team, "Age": d.Age, "G": d.G, "AB": d.AB,
         "Forecast OPS": d.OPS_f, "Actual OPS": d.OPS_a, "Forecast HR": d.HR_f, "Actual HR": d.HR_a,
         "OVR": d.OVR_f, "Formula OVR": d.OVR_a, "Projected OVR": d.Projected_f, "Potential": d.Potential_f,
     }).sort_values("Formula OVR", ascending=False).reset_index(drop=True)
@@ -236,7 +241,7 @@ def pitcher_board(year):
         d[col] = d[col] * 100
     d["IP"] = d.IPouts / 3
     table = pd.DataFrame({
-        "Name": d.Name, "Team": d.Team, "Age": d.Age, "G": d.G, "IP": d.IP.round(1),
+        "playerID": d.playerID, "Name": d.Name, "Team": d.Team, "Age": d.Age, "G": d.G, "IP": d.IP.round(1),
         "Forecast K%": d["K%_f"], "Actual K%": d["K%_a"], "Forecast ERA": d.ERA_f, "Actual ERA": d.ERA_a,
         "Forecast WHIP": d.WHIP_f, "Actual WHIP": d.WHIP_a,
         "OVR": d.OVR_f, "Formula OVR": d.OVR_a, "Projected OVR": d.Projected_f, "Potential": d.Potential_f,
@@ -260,7 +265,7 @@ def cached_pitcher_board(year):
 def most_and_least_off(errors, n=5):
     """Biggest misses and closest calls for every area (ties go to the player with more playing time)."""
     keys = ["Position", "Area"]
-    cols = keys + ["Player", "Team", "Forecast", "Actual", "Error", "Abs error"]
+    cols = keys + ["playerID", "Player", "Team", "Forecast", "Actual", "Error", "Abs error"]
     most = errors.sort_values(keys + ["Abs error", "Weight"], ascending=[True, True, False, False]).groupby(keys, sort=False).head(n)
     least = errors.sort_values(keys + ["Abs error", "Weight"], ascending=[True, True, True, False]).groupby(keys, sort=False).head(n)
     return most[cols].round(3).reset_index(drop=True), least[cols].round(3).reset_index(drop=True)
@@ -308,6 +313,163 @@ def blend_explanation():
     )
 
 
+# ----------------------------------------------------------------------------
+# Clickable player names and the full-career player page
+# ----------------------------------------------------------------------------
+NAME_LINK = st.column_config.LinkColumn("Name", display_text=r"#(.*)$")
+PLAYER_LINK = st.column_config.LinkColumn("Player", display_text=r"#(.*)$")
+
+
+def player_link(player_id, name):
+    """Link to this app's career page; the name after # is what the table displays."""
+    return f"{APP_URL}/?player={quote(str(player_id))}#{quote(str(name))}"
+
+
+def link_players(df, name_col, id_col="playerID"):
+    out = df.copy()
+    out[name_col] = [player_link(p, n) for p, n in zip(out[id_col], out[name_col])]
+    return out.drop(columns=[id_col])
+
+
+def _join_teams(raw):
+    return raw.groupby("yearID").teamID.agg(lambda s: "/".join(dict.fromkeys(s))).rename("Team").reset_index()
+
+
+def hitter_history(h, bat):
+    if h.empty:
+        return pd.DataFrame(), pd.DataFrame()
+    extra = bat.groupby("yearID").agg(R=("R", "sum"), RBI=("RBI", "sum"), SB=("SB", "sum")).reset_index()
+    seasons = h[["yearID", "Age", "POS", "G", "AB", "H", "2B", "3B", "HR", "BB", "SO", "HBP", "SF",
+                 "BA", "OBP", "SLG", "OPS", "Formula_OVR"]].copy()
+    seasons = seasons.merge(extra, on="yearID", how="left").merge(_join_teams(bat), on="yearID", how="left")
+    seasons = seasons.rename(columns={"yearID": "Season", "POS": "Pos", "Formula_OVR": "Formula OVR"})
+    t = seasons[["G", "AB", "R", "H", "2B", "3B", "HR", "RBI", "SB", "BB", "SO", "HBP", "SF"]].sum()
+    pa = t["AB"] + t["BB"] + t["HBP"] + t["SF"]
+    ab = t["AB"] if t["AB"] > 0 else np.nan
+    obp = (t["H"] + t["BB"] + t["HBP"]) / pa if pa > 0 else np.nan
+    slg = (t["H"] + t["2B"] + 2 * t["3B"] + 3 * t["HR"]) / ab
+    career = {"Season": "Career", "Team": "", "Pos": "", **{c: t[c] for c in ["G", "AB", "R", "H", "2B", "3B", "HR", "RBI", "SB", "BB", "SO"]},
+              "BA": t["H"] / ab, "OBP": obp, "SLG": slg, "OPS": obp + slg}
+    cols = ["Season", "Team", "Age", "Pos", "G", "AB", "R", "H", "2B", "3B", "HR", "RBI", "SB", "BB", "SO", "BA", "OBP", "SLG", "OPS", "Formula OVR"]
+    shown = seasons.assign(Season=seasons.Season.astype(str))
+    shown = pd.concat([shown, pd.DataFrame([career])], ignore_index=True)[cols]
+    return seasons, shown
+
+
+def pitcher_history(p, pit):
+    if p.empty:
+        return pd.DataFrame(), pd.DataFrame()
+    extra = pit.groupby("yearID").agg(W=("W", "sum"), L=("L", "sum"), SV=("SV", "sum")).reset_index()
+    seasons = p[["yearID", "Age", "G", "GS", "IPouts", "H", "ER", "HR", "BB", "SO", "BFP",
+                 "ERA", "WHIP", "K9", "BB9", "K_rate", "Formula_OVR"]].copy()
+    seasons = seasons.merge(extra, on="yearID", how="left").merge(_join_teams(pit), on="yearID", how="left")
+    seasons["IP"] = seasons.IPouts / 3
+    seasons["K%"] = seasons.K_rate * 100
+    seasons = seasons.rename(columns={"yearID": "Season", "K9": "K/9", "BB9": "BB/9", "Formula_OVR": "Formula OVR"})
+    t = seasons[["W", "L", "SV", "G", "GS", "IPouts", "H", "ER", "HR", "BB", "SO", "BFP"]].sum()
+    outs = t["IPouts"] if t["IPouts"] > 0 else np.nan
+    bfp = t["BFP"] if t["BFP"] > 0 else np.nan
+    career = {"Season": "Career", "Team": "", **{c: t[c] for c in ["W", "L", "SV", "G", "GS", "H", "ER", "HR", "BB", "SO"]},
+              "IP": t["IPouts"] / 3, "ERA": 27 * t["ER"] / outs, "WHIP": 3 * (t["H"] + t["BB"]) / outs,
+              "K/9": 27 * t["SO"] / outs, "BB/9": 27 * t["BB"] / outs, "K%": 100 * t["SO"] / bfp}
+    cols = ["Season", "Team", "Age", "W", "L", "SV", "G", "GS", "IP", "H", "ER", "HR", "BB", "SO", "ERA", "WHIP", "K/9", "BB/9", "K%", "Formula OVR"]
+    shown = seasons.assign(Season=seasons.Season.astype(str))
+    shown = pd.concat([shown, pd.DataFrame([career])], ignore_index=True)[cols]
+    return seasons, shown
+
+
+@st.cache_data(show_spinner=False)
+def load_player(player_id):
+    lab = _lab()
+    tables = lab["tables"]
+    h = tables["hitters"][tables["hitters"].playerID == player_id].sort_values("yearID")
+    p = tables["pitchers"][tables["pitchers"].playerID == player_id].sort_values("yearID")
+    bat = lab["bat"][lab["bat"].playerID == player_id].sort_values(["yearID", "stint"])
+    pit = lab["pit"][lab["pit"].playerID == player_id].sort_values(["yearID", "stint"])
+    people = lab["people"]
+    bio = people.loc[player_id].to_dict() if player_id in people.index else {}
+    return {"bio": bio, "hitting": hitter_history(h, bat), "pitching": pitcher_history(p, pit)}
+
+
+HIT_PAGE_FORMATS = {"Age": "{:.0f}", "G": "{:.0f}", "AB": "{:.0f}", "R": "{:.0f}", "H": "{:.0f}", "2B": "{:.0f}", "3B": "{:.0f}",
+                    "HR": "{:.0f}", "RBI": "{:.0f}", "SB": "{:.0f}", "BB": "{:.0f}", "SO": "{:.0f}", "BA": "{:.3f}",
+                    "OBP": "{:.3f}", "SLG": "{:.3f}", "OPS": "{:.3f}", "Formula OVR": "{:.0f}"}
+PIT_PAGE_FORMATS = {"Age": "{:.0f}", "W": "{:.0f}", "L": "{:.0f}", "SV": "{:.0f}", "G": "{:.0f}", "GS": "{:.0f}", "IP": "{:.1f}",
+                    "H": "{:.0f}", "ER": "{:.0f}", "HR": "{:.0f}", "BB": "{:.0f}", "SO": "{:.0f}", "ERA": "{:.2f}",
+                    "WHIP": "{:.3f}", "K/9": "{:.2f}", "BB/9": "{:.2f}", "K%": "{:.1f}", "Formula OVR": "{:.0f}"}
+HIT_CHART_STATS = ["Formula OVR", "OPS", "HR", "BA", "OBP", "SLG", "RBI", "SB", "H", "BB", "SO", "G", "AB", "Age"]
+PIT_CHART_STATS = ["Formula OVR", "ERA", "WHIP", "K/9", "BB/9", "K%", "SO", "W", "SV", "IP", "G", "GS", "Age"]
+
+
+def _bio_line(bio):
+    parts = []
+    if pd.notna(bio.get("birthYear")):
+        born = f"Born {int(bio['birthYear'])}"
+        if isinstance(bio.get("birthCountry"), str):
+            born += f" in {bio['birthCountry']}"
+        parts.append(born)
+    if isinstance(bio.get("bats"), str) or isinstance(bio.get("throws"), str):
+        parts.append(f"Bats {bio.get('bats', '?')}, throws {bio.get('throws', '?')}")
+    if isinstance(bio.get("debut"), str):
+        parts.append(f"Debut {bio['debut']}")
+    if isinstance(bio.get("finalGame"), str):
+        parts.append(f"Last game {bio['finalGame']}")
+    return "  |  ".join(parts)
+
+
+def _history_section(title, seasons, shown, formats, chart_stats, key):
+    st.subheader(title)
+    styled = shown.style.format(formats, na_rep="")
+    st.dataframe(styled, use_container_width=True, hide_index=True, height=(len(shown) + 1) * 35 + 3)
+    stat = st.selectbox("Chart stat", chart_stats, key=f"player_chart_{key}")
+    if seasons[stat].notna().any():
+        fig = px.line(seasons, x="Season", y=stat, markers=True, title=f"{title}: {stat} by season")
+        st.plotly_chart(fig, use_container_width=True)
+    else:
+        st.info("No data for this stat.")
+
+
+def render_player(player_id):
+    if st.button("Back to the main app", key="player_back"):
+        st.query_params.clear()
+        st.rerun()
+    data = load_player(player_id)
+    bio = data["bio"]
+    hit_seasons, hit_shown = data["hitting"]
+    pit_seasons, pit_shown = data["pitching"]
+    if not bio and hit_seasons.empty and pit_seasons.empty:
+        st.error(f"No player found with ID {player_id}.")
+        return
+    first = bio.get("nameFirst") if isinstance(bio.get("nameFirst"), str) else ""
+    last = bio.get("nameLast") if isinstance(bio.get("nameLast"), str) else ""
+    st.title(f"{first} {last}".strip() or player_id)
+    line = _bio_line(bio)
+    if line:
+        st.caption(line)
+    st.caption(
+        "Career stats from the Lahman database, every season on record. Formula OVR uses the same hitter formula for every "
+        "year (not adjusted for era); the pitcher formula uses each season's league averages. IP is in decimal innings."
+    )
+    if not hit_seasons.empty:
+        total = hit_shown.iloc[-1]
+        peak = hit_seasons.loc[hit_seasons["Formula OVR"].idxmax()] if hit_seasons["Formula OVR"].notna().any() else None
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Seasons", f"{len(hit_seasons)}")
+        c2.metric("Career HR", f"{int(total['HR'])}")
+        c3.metric("Career OPS", f"{total['OPS']:.3f}" if pd.notna(total["OPS"]) else "n/a")
+        c4.metric("Peak OVR", f"{int(peak['Formula OVR'])} ({int(peak['Season'])})" if peak is not None else "n/a")
+        _history_section("Hitting", hit_seasons, hit_shown, HIT_PAGE_FORMATS, HIT_CHART_STATS, "hit")
+    if not pit_seasons.empty:
+        total = pit_shown.iloc[-1]
+        peak = pit_seasons.loc[pit_seasons["Formula OVR"].idxmax()] if pit_seasons["Formula OVR"].notna().any() else None
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Seasons", f"{len(pit_seasons)}")
+        c2.metric("Career W-L", f"{int(total['W'])}-{int(total['L'])}")
+        c3.metric("Career ERA", f"{total['ERA']:.2f}" if pd.notna(total["ERA"]) else "n/a")
+        c4.metric("Peak OVR", f"{int(peak['Formula OVR'])} ({int(peak['Season'])})" if peak is not None else "n/a")
+        _history_section("Pitching", pit_seasons, pit_shown, PIT_PAGE_FORMATS, PIT_CHART_STATS, "pit")
+
+
 def render_blend_results(kind, year, table, errors):
     is_hitter = kind == "Hitter"
     formats = HITTER_FORMATS if is_hitter else PITCHER_FORMATS
@@ -320,13 +482,13 @@ def render_blend_results(kind, year, table, errors):
     if table.empty:
         st.info(f"No qualified {kind.lower()}s with forecasts for {team} in {year}.")
         return
-    st.success(f"Showing {len(table):,} {kind.lower()}s for {team} in {year}. Team uses each player's main team that season.")
+    st.success(f"Showing {len(table):,} {kind.lower()}s for {team} in {year}. Click a name to open that player's career page in a new tab.")
 
     st.subheader(f"{kind} table")
     show_all = st.checkbox("Show every row (no scrolling)", value=True, key=f"blend_all_{kind}")
-    styled = table.style.apply(color_ovr, axis=None).format(formats, na_rep="")
+    styled = link_players(table, "Name").style.apply(color_ovr, axis=None).format(formats, na_rep="")
     height = (len(table) + 1) * 35 + 3 if show_all else 420
-    st.dataframe(styled, use_container_width=True, height=height)
+    st.dataframe(styled, use_container_width=True, height=height, column_config={"Name": NAME_LINK})
     st.download_button(f"Download {kind.lower()} table as CSV", table.to_csv(index=False).encode("utf-8"),
                        f"blend_{kind.lower()}_{year}_{team}.csv", "text/csv", key=f"blend_dl_{kind}")
 
@@ -361,9 +523,9 @@ def render_blend_results(kind, year, table, errors):
         n_each = st.slider("Rows per area", 3, 15, 5, key=f"blend_n_{kind}")
         most_off, least_off = most_and_least_off(errors, n_each)
         st.write("Most off")
-        st.dataframe(most_off, use_container_width=True, hide_index=True)
+        st.dataframe(link_players(most_off, "Player"), use_container_width=True, hide_index=True, column_config={"Player": PLAYER_LINK})
         st.write("Least off (many OVR ties at zero error are ordered by playing time)")
-        st.dataframe(least_off, use_container_width=True, hide_index=True)
+        st.dataframe(link_players(least_off, "Player"), use_container_width=True, hide_index=True, column_config={"Player": PLAYER_LINK})
     else:
         st.info("No areas with both a forecast and an actual result for this selection.")
 
@@ -468,6 +630,7 @@ def render_history():
             else:
                 player_options = dict(zip(matches["Name"], matches["playerID"]))
                 chosen_name = st.selectbox("Select player", list(player_options.keys()))
+                st.link_button(f"Open {chosen_name}'s full career page", player_link(player_options[chosen_name], chosen_name))
                 if st.button("Show OVR History", type="primary", key="show_history"):
                     player_id = player_options[chosen_name]
                     history_df = dl.get_player_ovr_history(player_id, start_year=1990, final_year=history_year)
@@ -600,7 +763,12 @@ def render_game():
         picked_df = pd.DataFrame(picked_rows)
         display_cols = ["Slot", "Name", "Team", "Season", "Age", "HR", "BA", "OBP", "SLG", "OPS", "Formula_OVR"]
         display_cols = [c for c in display_cols if c in picked_df.columns]
-        st.dataframe(picked_df[display_cols].rename(columns={"Formula_OVR": "OVR"}), use_container_width=True)
+        lineup_view = picked_df[display_cols].rename(columns={"Formula_OVR": "OVR"})
+        if "playerID" in picked_df.columns:
+            lineup_view = lineup_view.assign(playerID=picked_df["playerID"].values)
+            st.dataframe(link_players(lineup_view, "Name"), use_container_width=True, column_config={"Name": NAME_LINK})
+        else:
+            st.dataframe(lineup_view, use_container_width=True)
         avg_ovr = picked_df["Formula_OVR"].mean()
         wins, losses = _grade_and_wins(avg_ovr)
         grade, emoji = _grade_label(wins)
@@ -660,4 +828,8 @@ def render_game():
 
 
 PAGES = {"home": render_home, "pitchers": render_pitchers, "hitters": render_hitters, "salary": render_salary, "history": render_history, "game": render_game}
-PAGES.get(st.session_state["page"], render_home)()
+selected_player = st.query_params.get("player")
+if selected_player:
+    render_player(selected_player)
+else:
+    PAGES.get(st.session_state["page"], render_home)()
