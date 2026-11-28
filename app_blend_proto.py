@@ -91,14 +91,14 @@ def render_home():
 TRAIN_START = 1873
 V1 = "PlayerPerformanceModelv1"       # OPS, HR, K%, ERA, WHIP and OVR forecasts
 FALLBACK = "blend:ridge+forest"       # Projected OVR and Potential (Marcel has no version of these)
-TREES = 60
+TREES = 100
 MIN_HITTER_GAMES = 70
 MIN_HITTER_AB = 0
 MIN_PITCHER_G = 15
 MIN_PITCHER_GS = 10
 MIN_PITCHER_IP = 0
-BLUE = "background-color: #9ecbff"
-YELLOW = "background-color: #ffe066"
+BLUE = "color: #1e90ff; font-weight: bold"
+YELLOW = "color: #e6a700; font-weight: bold"
 
 
 @st.cache_resource(show_spinner=False)
@@ -265,7 +265,7 @@ def most_and_least_off(errors, n=5):
 
 
 def color_ovr(df):
-    """Blue: model OVR above formula OVR. Yellow: below. No color: equal."""
+    """Blue text: model OVR above formula OVR. Yellow text: below. No color: equal."""
     styles = pd.DataFrame("", index=df.index, columns=df.columns)
     styles.loc[df["OVR"] > df["Formula OVR"], "OVR"] = BLUE
     styles.loc[df["OVR"] < df["Formula OVR"], "OVR"] = YELLOW
@@ -287,7 +287,7 @@ def blend_explanation():
     st.caption(
         "OVR is the blend's preseason forecast (PlayerPerformanceModelv1: Ridge + Marcel, or Ridge + forest where "
         "Marcel does not apply) using only data from earlier seasons. Formula OVR is the rating calculated from the "
-        "selected season's actual statistics. Blue OVR = forecast above Formula OVR, yellow = below, no color = equal. "
+        "selected season's actual statistics. Blue OVR text = forecast above Formula OVR, yellow text = below, no color = equal. "
         "Projected OVR is the forecast for the following season; Potential is the best forecast rating over the "
         "next 3 seasons (hitters) or this season plus the next 3 (pitchers). Forecasts are rounded to whole ratings."
     )
