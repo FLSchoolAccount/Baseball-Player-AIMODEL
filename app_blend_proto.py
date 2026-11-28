@@ -303,6 +303,72 @@ def cached_pitcher_board(year, method, version):
     return pitcher_board(year, method)
 
 
+def area_forecast(kind, area, year, method):
+    """Forecast of one area for every player under one method (same steps as the boards)."""
+    is_hitter = kind == "Hitter"
+    single, gate = model_settings(method, is_hitter)
+    stat_model = single or V1
+    future_model = single or FALLBACK
+    ovr_task = "ovr_hitter" if is_hitter else "ovr_pitcher"
+    offsets = (1, 2, 3) if is_hitter else (0, 1, 2, 3)
+    stat_tasks = {"OPS": "ops", "HR": "home_runs"} if is_hitter else {"K%": "strikeouts", "ERA": "era", "WHIP": "whip"}
+
+    def ovr_piece():
+        piece = stat_forecast(ovr_task, year, stat_model)
+        if gate is not None and single is None:
+            piece = gated_ovr(ovr_task, year, piece, gate)
+        return piece[["playerID", "Forecast"]]
+
+    if area in stat_tasks:
+        piece = stat_forecast(stat_tasks[area], year, stat_model)[["playerID", "Forecast"]]
+        return piece.assign(Forecast=piece.Forecast * 100) if area == "K%" else piece
+    if area == "OVR":
+        piece = ovr_piece()
+        return piece.assign(Forecast=piece.Forecast.round())
+    if area.startswith("Projected"):
+        piece = future_forecast(ovr_task, year, "Projected", 1, offsets, future_model)[["playerID", "Forecast"]]
+        return piece.assign(Forecast=piece.Forecast.round())
+    piece = future_forecast(ovr_task, year, "Potential", 3, offsets, future_model)[["playerID", "Forecast"]]
+    both = piece.merge(ovr_piece().rename(columns={"Forecast": "OVR_f"}), on="playerID", how="inner")
+    return both.assign(Forecast=np.maximum(both.Forecast.round(), both.OVR_f.round()))[["playerID", "Forecast"]]
+
+
+@st.cache_data(show_spinner=False)
+def cached_area_forecast(kind, area, year, method, version):
+    return area_forecast(kind, area, year, method)
+
+
+def render_method_comparison(kind, year, area, all_errors, team):
+    methods = HITTER_METHODS if kind == "Hitter" else PITCHER_METHODS
+    base = all_errors.loc[all_errors["Area"] == area, ["playerID", "Player", "Team", "Actual"]]
+    frames = []
+    with st.spinner(f"Training every method for {area} in {year}..."):
+        for method in methods:
+            forecast = cached_area_forecast(kind, area, year, method, BOARD_VERSION)
+            frames.append(base.merge(forecast, on="playerID", how="inner").assign(Method=method))
+    data = pd.concat(frames, ignore_index=True).dropna(subset=["Forecast", "Actual"])
+    data["Error"] = data["Forecast"] - data["Actual"]
+    data["Abs error"] = data["Error"].abs()
+    shown = data if team == "All teams" else data[data["Team"] == team]
+    summary = (data.groupby("Method").agg(**{"Mean absolute error": ("Abs error", "mean"), "Average signed error": ("Error", "mean")})
+                   .reindex(methods).round(3).reset_index())
+    left, right = st.columns([3, 1])
+    with left:
+        fig = px.scatter(shown, x="Actual", y="Forecast", color="Method", opacity=0.55,
+                         hover_data=["Player", "Team"], category_orders={"Method": methods},
+                         title=f"{year} {kind} {area}: every player under every method")
+        low, high = float(min(shown.Forecast.min(), shown.Actual.min())), float(max(shown.Forecast.max(), shown.Actual.max()))
+        fig.add_shape(type="line", x0=low, y0=low, x1=high, y1=high, line=dict(dash="dash"))
+        st.plotly_chart(fig, use_container_width=True)
+        st.caption("Each dot is one player's forecast under one method. Dots on the dashed line were forecast exactly; "
+                   "spread around the line is error.")
+    with right:
+        st.write(f"League mean absolute error, {year} {area}")
+        st.dataframe(summary, hide_index=True, use_container_width=True)
+        best = summary.loc[summary["Mean absolute error"].idxmin(), "Method"]
+        st.caption(f"Lowest error: {best}. Based on {data['playerID'].nunique():,} players in the whole league, even if a team is selected.")
+
+
 def most_and_least_off(errors, n=5):
     """Biggest misses and closest calls for every area (ties go to the player with more playing time)."""
     keys = ["Position", "Area"]
@@ -520,6 +586,7 @@ def render_blend_results(kind, year, table, errors, method):
     is_hitter = kind == "Hitter"
     formats = HITTER_FORMATS if is_hitter else PITCHER_FORMATS
     graph_columns = HITTER_GRAPH_COLUMNS if is_hitter else PITCHER_GRAPH_COLUMNS
+    all_errors = errors
     teams = ["All teams"] + sorted(table["Team"].dropna().astype(str).unique().tolist())
     team = st.selectbox("Team", teams, key=f"blend_team_{kind}_{year}")
     if team != "All teams":
@@ -565,6 +632,17 @@ def render_blend_results(kind, year, table, errors, method):
         low, high = float(min(sub.Forecast.min(), sub.Actual.min())), float(max(sub.Forecast.max(), sub.Actual.max()))
         fig.add_shape(type="line", x0=low, y0=low, x1=high, y1=high, line=dict(dash="dash"))
         st.plotly_chart(fig, use_container_width=True)
+
+        st.subheader("Compare all methods")
+        league = all_errors[all_errors["Area"] == area]
+        st.markdown(f"League mean absolute error for {area} in {year} using {method}: **{league['Abs error'].mean():.3f}** across {len(league):,} players.")
+        compare_key = f"compare_{kind}_{year}_{area}"
+        if st.button(f"Compare all methods for {area}", key=f"blend_compare_btn_{kind}"):
+            st.session_state[compare_key] = True
+        if st.session_state.get(compare_key):
+            render_method_comparison(kind, year, area, all_errors, team)
+        else:
+            st.caption("Trains every method for this area and plots them together. It takes longer than a normal build.")
 
         st.subheader("Most off and least off, by area")
         n_each = st.slider("Rows per area", 3, 15, 5, key=f"blend_n_{kind}")
