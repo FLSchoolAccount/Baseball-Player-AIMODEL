@@ -103,6 +103,8 @@ YELLOW_RGB = (230, 167, 0)            # forecast below Formula OVR (underpredict
 BLUE_RGB = (30, 144, 255)             # forecast above Formula OVR (overpredicted)
 GRADIENT_RANGE = 10                   # rating points off at which the color is fully yellow or blue
 APP_URL = "https://playerprojectionaiprototype.streamlit.app"   # used to build player-page links
+PITCHER_BAT_MIN_AB = 130              # career page: a pitcher's batting seasons show only with at least this many AB
+HITTER_PITCH_MIN_OUTS = 60            # career page: a hitter's pitching seasons show only with at least 20 IP
 
 
 @st.cache_resource(show_spinner=False)
@@ -384,6 +386,11 @@ def load_player(player_id):
     tables = lab["tables"]
     h = tables["hitters"][tables["hitters"].playerID == player_id].sort_values("yearID")
     p = tables["pitchers"][tables["pitchers"].playerID == player_id].sort_values("yearID")
+    # Pitchers' incidental batting and hitters' incidental pitching are hidden; players who really do both keep both.
+    h_keep = h[h.POS.fillna("DH").ne("P") | (h.AB >= PITCHER_BAT_MIN_AB)]
+    p_keep = p[p.IPouts >= HITTER_PITCH_MIN_OUTS]
+    if not (h_keep.empty and p_keep.empty):
+        h, p = h_keep, p_keep
     bat = lab["bat"][lab["bat"].playerID == player_id].sort_values(["yearID", "stint"])
     pit = lab["pit"][lab["pit"].playerID == player_id].sort_values(["yearID", "stint"])
     people = lab["people"]
@@ -448,7 +455,8 @@ def render_player(player_id):
         st.caption(line)
     st.caption(
         "Career stats from the Lahman database, every season on record. Formula OVR uses the same hitter formula for every "
-        "year (not adjusted for era); the pitcher formula uses each season's league averages. IP is in decimal innings."
+        "year (not adjusted for era); the pitcher formula uses each season's league averages. IP is in decimal innings. "
+        "A pitcher's light batting (under 130 AB) and a hitter's light pitching (under 20 IP) are not shown."
     )
     if not hit_seasons.empty:
         total = hit_shown.iloc[-1]
