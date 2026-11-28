@@ -97,8 +97,10 @@ MIN_HITTER_AB = 0
 MIN_PITCHER_G = 15
 MIN_PITCHER_GS = 10
 MIN_PITCHER_IP = 0
-BLUE = "color: #1e90ff; font-weight: bold"
-YELLOW = "color: #e6a700; font-weight: bold"
+GREEN_RGB = (34, 160, 70)             # forecast equals Formula OVR
+YELLOW_RGB = (230, 167, 0)            # forecast below Formula OVR (underpredicted)
+BLUE_RGB = (30, 144, 255)             # forecast above Formula OVR (overpredicted)
+GRADIENT_RANGE = 10                   # rating points off at which the color is fully yellow or blue
 
 
 @st.cache_resource(show_spinner=False)
@@ -264,11 +266,23 @@ def most_and_least_off(errors, n=5):
     return most[cols].round(3).reset_index(drop=True), least[cols].round(3).reset_index(drop=True)
 
 
+def _blend_rgb(start, end, t):
+    return tuple(round(a + (b - a) * t) for a, b in zip(start, end))
+
+
+def ovr_text_style(diff):
+    """Green when the forecast is exact, fading to yellow as it underpredicts and to blue as it overpredicts."""
+    if pd.isna(diff):
+        return ""
+    t = min(abs(diff) / GRADIENT_RANGE, 1.0)
+    end = BLUE_RGB if diff > 0 else YELLOW_RGB
+    r, g, b = _blend_rgb(GREEN_RGB, end, t)
+    return f"color: #{r:02x}{g:02x}{b:02x}; font-weight: bold"
+
+
 def color_ovr(df):
-    """Blue text: model OVR above formula OVR. Yellow text: below. No color: equal."""
     styles = pd.DataFrame("", index=df.index, columns=df.columns)
-    styles.loc[df["OVR"] > df["Formula OVR"], "OVR"] = BLUE
-    styles.loc[df["OVR"] < df["Formula OVR"], "OVR"] = YELLOW
+    styles["OVR"] = (df["OVR"] - df["Formula OVR"]).map(ovr_text_style)
     return styles
 
 
@@ -287,7 +301,8 @@ def blend_explanation():
     st.caption(
         "OVR is the blend's preseason forecast (PlayerPerformanceModelv1: Ridge + Marcel, or Ridge + forest where "
         "Marcel does not apply) using only data from earlier seasons. Formula OVR is the rating calculated from the "
-        "selected season's actual statistics. Blue OVR text = forecast above Formula OVR, yellow text = below, no color = equal. "
+        "selected season's actual statistics. The OVR text is green when the forecast matches Formula OVR, fades to "
+        "yellow as it underpredicts and to blue as it overpredicts (fully yellow or blue at 10 or more points off). "
         "Projected OVR is the forecast for the following season; Potential is the best forecast rating over the "
         "next 3 seasons (hitters) or this season plus the next 3 (pitchers). Forecasts are rounded to whole ratings."
     )
