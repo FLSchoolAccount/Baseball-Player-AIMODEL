@@ -105,8 +105,19 @@ GRADIENT_RANGE = 10                   # rating points off at which the color is 
 APP_URL = "https://playerprojectionaiprototype.streamlit.app"   # used to build player-page links
 PITCHER_BAT_MIN_AB = 130              # career page: a pitcher's batting seasons show only with at least this many AB
 HITTER_PITCH_MIN_OUTS = 60            # career page: a hitter's pitching seasons show only with at least 20 IP
-BOARD_VERSION = 2                     # bump to force cached boards to rebuild after a forecast change
+BOARD_VERSION = 3                     # bump to force cached boards to rebuild after a forecast change
 HITTER_OVR_GATE = (44.0, 53.6)        # hitter OVR: blend weight is 1 at/below 44, 0 at/above 53.6 (cutoffs from 2005-2011 forecasts)
+SINGLE_MODELS = {"Random forest": "forest", "Linear (Ridge)": "ridge", "Previous season": "previous"}
+HITTER_METHODS = ["Blend + gated", "Blend", "Random forest", "Linear (Ridge)", "Previous season"]
+PITCHER_METHODS = ["Blend", "Random forest", "Linear (Ridge)", "Previous season"]
+METHOD_HELP = {
+    "Blend + gated": "Default for hitters. Same as Blend, except hitter OVR for low-rated players leans on the Ridge + forest "
+                     "forecast (fully at a forecast of 44 or below, none above 53.6).",
+    "Blend": "Ridge + Marcel for the stat and OVR forecasts (HR uses Ridge + forest); Ridge + random forest for Projected OVR and Potential.",
+    "Random forest": "A random forest on last season's stats, used for every forecast on this page.",
+    "Linear (Ridge)": "Ridge regression on last season's stats, used for every forecast on this page.",
+    "Previous season": "No learning: last season's value is carried forward for every forecast on this page.",
+}
 
 
 @st.cache_resource(show_spinner=False)
@@ -157,6 +168,13 @@ def gated_ovr(task, year, v1_piece, gate):
     return merged[["playerID", "Forecast", "Actual"]]
 
 
+def model_settings(method, is_hitter):
+    """Returns (single model name or None, gate or None) for a dropdown choice."""
+    if method in SINGLE_MODELS:
+        return SINGLE_MODELS[method], None
+    return None, (HITTER_OVR_GATE if (is_hitter and method == "Blend + gated") else None)
+
+
 def qualified_mask(frame, table):
     if table == "hitters":
         return (frame.G > MIN_HITTER_GAMES) & (frame.AB >= MIN_HITTER_AB) & frame.POS.fillna("DH").ne("P")
@@ -185,14 +203,14 @@ def future_targets(task, potential_offsets):
     return result
 
 
-def future_forecast(task, year, kind, horizon, potential_offsets):
+def future_forecast(task, year, kind, horizon, potential_offsets, model_name=FALLBACK):
     """Projected OVR (next season) or Potential (best of the window), trained only on outcomes known before `year`."""
     spec, pairs = TASKS[task], get_pairs(task)
     target = future_targets(task, potential_offsets)[kind].to_numpy()
     usable = (pairs.yearID.to_numpy() + horizon <= year - 1) & ~np.isnan(target)
     train = pairs[usable].assign(Actual=target[usable])
     test = pairs[pairs.yearID == year].copy()
-    model = build_model(FALLBACK, {"trees": TREES})
+    model = build_model(model_name, {"trees": TREES})
     model.fit(train, spec)
     test["Forecast"] = pd.Series(model.predict(test, spec), index=test.index).clip(
         lower=spec.clip_low, upper=spec.clip_high)
@@ -200,13 +218,15 @@ def future_forecast(task, year, kind, horizon, potential_offsets):
     return test[["playerID", "Forecast", "Actual"]]
 
 
-def collect(year, stat_tasks, ovr_task, potential_offsets, gate=None):
+def collect(year, stat_tasks, ovr_task, potential_offsets, gate=None, single=None):
     wide = None
-    pieces = {name: stat_forecast(task, year) for name, task in {**stat_tasks, "OVR": ovr_task}.items()}
-    if gate is not None:
+    stat_model = single or V1
+    future_model = single or FALLBACK
+    pieces = {name: stat_forecast(task, year, stat_model) for name, task in {**stat_tasks, "OVR": ovr_task}.items()}
+    if gate is not None and single is None:
         pieces["OVR"] = gated_ovr(ovr_task, year, pieces["OVR"], gate)
-    pieces["Projected"] = future_forecast(ovr_task, year, "Projected", 1, potential_offsets)
-    pieces["Potential"] = future_forecast(ovr_task, year, "Potential", 3, potential_offsets)
+    pieces["Projected"] = future_forecast(ovr_task, year, "Projected", 1, potential_offsets, future_model)
+    pieces["Potential"] = future_forecast(ovr_task, year, "Potential", 3, potential_offsets, future_model)
     for name, piece in pieces.items():
         piece = piece.rename(columns={"Forecast": f"{name}_f", "Actual": f"{name}_a"})
         wide = piece if wide is None else wide.merge(piece, on="playerID", how="inner")
@@ -228,13 +248,14 @@ def long_errors(d, position, areas, weight):
     return pd.concat(parts, ignore_index=True)
 
 
-def hitter_board(year):
+def hitter_board(year, method="Blend + gated"):
     lab = _lab()
+    single, gate = model_settings(method, True)
     hitters_all = lab["tables"]["hitters"]
     h = hitters_all[(hitters_all.yearID == year) & (hitters_all.G > MIN_HITTER_GAMES)
                     & (hitters_all.AB >= MIN_HITTER_AB) & hitters_all.POS.fillna("DH").ne("P")]
     h = h.merge(lab["hit_team"], on=["playerID", "yearID"], how="left")
-    w = collect(year, {"OPS": "ops", "HR": "home_runs"}, "ovr_hitter", (1, 2, 3), gate=HITTER_OVR_GATE)
+    w = collect(year, {"OPS": "ops", "HR": "home_runs"}, "ovr_hitter", (1, 2, 3), gate=gate, single=single)
     d = h.merge(w, on="playerID", how="inner")
     table = pd.DataFrame({
         "playerID": d.playerID, "Name": d.Name, "Team": d.Team, "Age": d.Age, "G": d.G, "AB": d.AB,
@@ -247,14 +268,15 @@ def hitter_board(year):
     return table, long_errors(d, "Hitter", areas, d.AB)
 
 
-def pitcher_board(year):
+def pitcher_board(year, method="Blend"):
     lab = _lab()
+    single, gate = model_settings(method, False)
     pitchers_all = lab["tables"]["pitchers"]
     q = pitchers_all[(pitchers_all.yearID == year)
                      & ((pitchers_all.G >= MIN_PITCHER_G) | (pitchers_all.GS >= MIN_PITCHER_GS))
                      & (pitchers_all.IPouts / 3 >= MIN_PITCHER_IP)]
     q = q.merge(lab["pit_team"], on=["playerID", "yearID"], how="left")
-    w = collect(year, {"K%": "strikeouts", "ERA": "era", "WHIP": "whip"}, "ovr_pitcher", (0, 1, 2, 3))
+    w = collect(year, {"K%": "strikeouts", "ERA": "era", "WHIP": "whip"}, "ovr_pitcher", (0, 1, 2, 3), gate=gate, single=single)
     d = q.merge(w, on="playerID", how="inner")
     for col in ["K%_f", "K%_a"]:
         d[col] = d[col] * 100
@@ -272,13 +294,13 @@ def pitcher_board(year):
 
 
 @st.cache_data(show_spinner=False)
-def cached_hitter_board(year, version):
-    return hitter_board(year)
+def cached_hitter_board(year, method, version):
+    return hitter_board(year, method)
 
 
 @st.cache_data(show_spinner=False)
-def cached_pitcher_board(year, version):
-    return pitcher_board(year)
+def cached_pitcher_board(year, method, version):
+    return pitcher_board(year, method)
 
 
 def most_and_least_off(errors, n=5):
@@ -323,11 +345,9 @@ PITCHER_GRAPH_COLUMNS = ["OVR", "Formula OVR", "Projected OVR", "Potential", "Po
 
 def blend_explanation():
     st.caption(
-        "OVR is the blend's preseason forecast (PlayerPerformanceModelv1: Ridge + Marcel) using only data from earlier "
-        "seasons. For hitters, low-rated players are gradually switched to the Ridge + forest forecast (fully at a forecast "
-        "of 44 or below, none above 53.6) because Ridge + Marcel overrates them. Formula OVR is the rating calculated from the "
-        "selected season's actual statistics. The OVR text is green when the forecast matches Formula OVR, fades to "
-        "yellow as it underpredicts and to blue as it overpredicts (fully yellow or blue at 10 or more points off). "
+        "Every forecast uses only data from earlier seasons; choose the prediction method below. Formula OVR is the rating "
+        "calculated from the selected season's actual statistics. The OVR text is green when the forecast matches Formula OVR, "
+        "fades to yellow as it underpredicts and to blue as it overpredicts (fully yellow or blue at 10 or more points off). "
         "Projected OVR is the forecast for the following season; Potential is the best forecast rating over the "
         "next 3 seasons (hitters) or this season plus the next 3 (pitchers). Forecasts are rounded to whole ratings."
     )
@@ -496,7 +516,7 @@ def render_player(player_id):
         _history_section("Pitching", pit_seasons, pit_shown, PIT_PAGE_FORMATS, PIT_CHART_STATS, "pit")
 
 
-def render_blend_results(kind, year, table, errors):
+def render_blend_results(kind, year, table, errors, method):
     is_hitter = kind == "Hitter"
     formats = HITTER_FORMATS if is_hitter else PITCHER_FORMATS
     graph_columns = HITTER_GRAPH_COLUMNS if is_hitter else PITCHER_GRAPH_COLUMNS
@@ -508,15 +528,16 @@ def render_blend_results(kind, year, table, errors):
     if table.empty:
         st.info(f"No qualified {kind.lower()}s with forecasts for {team} in {year}.")
         return
-    st.success(f"Showing {len(table):,} {kind.lower()}s for {team} in {year}. Click a name to open that player's career page in a new tab.")
+    st.success(f"Showing {len(table):,} {kind.lower()}s for {team} in {year} using {method}. Click a name to open that player's career page in a new tab.")
 
     st.subheader(f"{kind} table")
     show_all = st.checkbox("Show every row (no scrolling)", value=True, key=f"blend_all_{kind}")
     styled = link_players(table, "Name").style.apply(color_ovr, axis=None).format(formats, na_rep="")
     height = (len(table) + 1) * 35 + 3 if show_all else 420
     st.dataframe(styled, use_container_width=True, height=height, column_config={"Name": NAME_LINK})
+    slug = "".join(c if c.isalnum() else "_" for c in method.lower())
     st.download_button(f"Download {kind.lower()} table as CSV", table.to_csv(index=False).encode("utf-8"),
-                       f"blend_{kind.lower()}_{year}_{team}.csv", "text/csv", key=f"blend_dl_{kind}")
+                       f"{kind.lower()}_{year}_{slug}_{team}.csv", "text/csv", key=f"blend_dl_{kind}")
 
     st.subheader("Graphs")
     plot_df = table.copy()
@@ -531,7 +552,7 @@ def render_blend_results(kind, year, table, errors):
             if data.empty:
                 st.info("No data for this choice.")
             else:
-                fig = px.histogram(plot_df, x=choice, nbins=30, title=f"{year} {team} {kind} {choice}")
+                fig = px.histogram(plot_df, x=choice, nbins=30, title=f"{year} {team} {kind} {choice} ({method})")
                 st.plotly_chart(fig, use_container_width=True)
 
     areas = sorted(errors["Area"].unique().tolist())
@@ -540,7 +561,7 @@ def render_blend_results(kind, year, table, errors):
         area = st.selectbox("Area", areas, key=f"blend_scatter_{kind}")
         sub = errors[errors["Area"] == area]
         fig = px.scatter(sub, x="Forecast", y="Actual", hover_data=["Player", "Team", "Error"],
-                         title=f"{year} {team} {kind} {area}: forecast vs actual")
+                         title=f"{year} {team} {kind} {area}: forecast vs actual ({method})")
         low, high = float(min(sub.Forecast.min(), sub.Actual.min())), float(max(sub.Forecast.max(), sub.Actual.max()))
         fig.add_shape(type="line", x0=low, y0=low, x1=high, y1=high, line=dict(dash="dash"))
         st.plotly_chart(fig, use_container_width=True)
@@ -558,53 +579,50 @@ def render_blend_results(kind, year, table, errors):
 
 def render_pitchers():
     back_home_button()
-    st.header("Pitcher Preseason & End-of-Season Ratings (Blend)")
-    st.write(
-        "Qualified pitchers (at least 15 appearances or 10 starts). K%, ERA, WHIP and OVR use "
-        "Ridge + Marcel; Projected OVR and Potential use Ridge + random forest."
-    )
+    st.header("Pitcher Preseason & End-of-Season Ratings")
+    st.write("Qualified pitchers (at least 15 appearances or 10 starts). Pick how the forecasts are made, then build a season.")
     blend_explanation()
+    method = st.selectbox("Prediction method", PITCHER_METHODS, index=0, key="pitcher_method")
+    st.caption(METHOD_HELP[method])
     pitcher_year = st.selectbox("Year", YEARS, index=len(YEARS) - 1, key="pitcher_year")
     if st.button("Build Pitcher Ratings", type="primary", key="build_pitchers"):
-        with st.spinner(f"Training the blend and building {pitcher_year} pitcher ratings..."):
+        with st.spinner(f"Training {method} and building {pitcher_year} pitcher ratings..."):
             try:
-                table, errors = cached_pitcher_board(pitcher_year, BOARD_VERSION)
-                st.session_state["blend_pitchers"] = (pitcher_year, table, errors)
+                table, errors = cached_pitcher_board(pitcher_year, method, BOARD_VERSION)
+                st.session_state["blend_pitchers_v2"] = (pitcher_year, method, table, errors)
             except Exception as error:
                 st.error(f"Could not build pitcher ratings for {pitcher_year}: {error}")
-                st.session_state.pop("blend_pitchers", None)
-    if "blend_pitchers" in st.session_state:
-        built_year, table, errors = st.session_state["blend_pitchers"]
-        if built_year != pitcher_year:
-            st.info("Click Build Pitcher Ratings to generate results for the selected year.")
+                st.session_state.pop("blend_pitchers_v2", None)
+    if "blend_pitchers_v2" in st.session_state:
+        built_year, built_method, table, errors = st.session_state["blend_pitchers_v2"]
+        if built_year != pitcher_year or built_method != method:
+            st.info("Click Build Pitcher Ratings to generate results for the selected year and method.")
             return
-        render_blend_results("Pitcher", built_year, table, errors)
+        render_blend_results("Pitcher", built_year, table, errors, built_method)
 
 
 def render_hitters():
     back_home_button()
-    st.header("Hitter Preseason & End-of-Season Ratings (Blend)")
-    st.write(
-        "Qualified hitters (non-pitchers with more than 70 games). OPS uses Ridge + Marcel; OVR uses Ridge + Marcel, "
-        "switching gradually to Ridge + random forest for low-rated hitters; HR, Projected OVR and Potential use "
-        "Ridge + random forest."
-    )
+    st.header("Hitter Preseason & End-of-Season Ratings")
+    st.write("Qualified hitters (non-pitchers with more than 70 games). Pick how the forecasts are made, then build a season.")
     blend_explanation()
+    method = st.selectbox("Prediction method", HITTER_METHODS, index=0, key="hitter_method")
+    st.caption(METHOD_HELP[method])
     hitter_year = st.selectbox("Year", YEARS, index=len(YEARS) - 1, key="hitter_year")
     if st.button("Build Hitter Ratings", type="primary", key="build_hitters"):
-        with st.spinner(f"Training the blend and building {hitter_year} hitter ratings..."):
+        with st.spinner(f"Training {method} and building {hitter_year} hitter ratings..."):
             try:
-                table, errors = cached_hitter_board(hitter_year, BOARD_VERSION)
-                st.session_state["blend_hitters"] = (hitter_year, table, errors)
+                table, errors = cached_hitter_board(hitter_year, method, BOARD_VERSION)
+                st.session_state["blend_hitters_v2"] = (hitter_year, method, table, errors)
             except Exception as error:
                 st.error(f"Could not build hitter ratings for {hitter_year}: {error}")
-                st.session_state.pop("blend_hitters", None)
-    if "blend_hitters" in st.session_state:
-        built_year, table, errors = st.session_state["blend_hitters"]
-        if built_year != hitter_year:
-            st.info("Click Build Hitter Ratings to generate results for the selected year.")
+                st.session_state.pop("blend_hitters_v2", None)
+    if "blend_hitters_v2" in st.session_state:
+        built_year, built_method, table, errors = st.session_state["blend_hitters_v2"]
+        if built_year != hitter_year or built_method != method:
+            st.info("Click Build Hitter Ratings to generate results for the selected year and method.")
             return
-        render_blend_results("Hitter", built_year, table, errors)
+        render_blend_results("Hitter", built_year, table, errors, built_method)
 
 
 def render_salary():
