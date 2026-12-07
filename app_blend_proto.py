@@ -419,6 +419,40 @@ def blend_explanation():
     )
 
 
+@st.cache_data(show_spinner=False)
+def load_method_mae():
+    path = APP_DIR / "method_mae.csv"
+    return pd.read_csv(path) if path.exists() else None
+
+
+def best_method(kind, year, methods):
+    """Method with the lowest average rank across all areas for one season, judged on that season's actual results."""
+    mae = load_method_mae()
+    if mae is None:
+        return None, None
+    sub = mae[(mae["kind"] == kind) & (mae["year"] == year) & mae["method"].isin(methods)]
+    if sub.empty or sub["method"].nunique() < len(methods):
+        return None, None
+    sub = sub.assign(rank=sub.groupby("area")["mae"].rank(method="average"))
+    avg_rank = sub.groupby("method")["rank"].mean().reindex(methods)
+    return avg_rank.idxmin(), avg_rank
+
+
+def pick_method(kind, year, methods, key_prefix):
+    best, avg_rank = best_method(kind, year, methods)
+    labels = {m: (f"{m} (best)" if m == best else m) for m in methods}
+    method = st.selectbox("Prediction method", methods, index=methods.index(best) if best else 0,
+                          format_func=lambda m: labels[m], key=f"{key_prefix}_{year}")
+    st.caption(METHOD_HELP[method])
+    if best:
+        ranks = ", ".join(f"{m} {avg_rank[m]:.2f}" for m in avg_rank.sort_values().index)
+        st.caption(f"(best) = lowest average rank across all forecast areas in {year}, judged on that season's actual results, "
+                   f"so it shows which method would have done best, not which to trust in advance. Average ranks (lower is better): {ranks}.")
+    else:
+        st.caption(f"No saved results for {year} yet. Run build_method_mae.py to add the (best) label.")
+    return method
+
+
 # ----------------------------------------------------------------------------
 # Clickable player names and the full-career player page
 # ----------------------------------------------------------------------------
@@ -658,11 +692,10 @@ def render_blend_results(kind, year, table, errors, method):
 def render_pitchers():
     back_home_button()
     st.header("Pitcher Preseason & End-of-Season Ratings")
-    st.write("Qualified pitchers (at least 15 appearances or 10 starts). Pick how the forecasts are made, then build a season.")
+    st.write("Qualified pitchers (at least 15 appearances or 10 starts). Pick a year and how the forecasts are made, then build a season.")
     blend_explanation()
-    method = st.selectbox("Prediction method", PITCHER_METHODS, index=0, key="pitcher_method")
-    st.caption(METHOD_HELP[method])
     pitcher_year = st.selectbox("Year", YEARS, index=len(YEARS) - 1, key="pitcher_year")
+    method = pick_method("Pitcher", pitcher_year, PITCHER_METHODS, "pitcher_method")
     if st.button("Build Pitcher Ratings", type="primary", key="build_pitchers"):
         with st.spinner(f"Training {method} and building {pitcher_year} pitcher ratings..."):
             try:
@@ -682,11 +715,10 @@ def render_pitchers():
 def render_hitters():
     back_home_button()
     st.header("Hitter Preseason & End-of-Season Ratings")
-    st.write("Qualified hitters (non-pitchers with more than 70 games). Pick how the forecasts are made, then build a season.")
+    st.write("Qualified hitters (non-pitchers with more than 70 games). Pick a year and how the forecasts are made, then build a season.")
     blend_explanation()
-    method = st.selectbox("Prediction method", HITTER_METHODS, index=0, key="hitter_method")
-    st.caption(METHOD_HELP[method])
     hitter_year = st.selectbox("Year", YEARS, index=len(YEARS) - 1, key="hitter_year")
+    method = pick_method("Hitter", hitter_year, HITTER_METHODS, "hitter_method")
     if st.button("Build Hitter Ratings", type="primary", key="build_hitters"):
         with st.spinner(f"Training {method} and building {hitter_year} hitter ratings..."):
             try:
