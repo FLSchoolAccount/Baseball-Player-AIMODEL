@@ -538,3 +538,1036 @@ Pitcher,1999,Previous season,OVR,6.8644,295
 Pitcher,1999,Previous season,Potential (best of this + next 3),6.5627,295
 Pitcher,1999,Previous season,Projected OVR (next season),7.6008,238
 Pitcher,1999,Previous season,WHIP,0.1912,295
+Hitter,2000,Blend + gated,HR,5.7042,317
+Hitter,2000,Blend + gated,OPS,0.0745,317
+Hitter,2000,Blend + gated,OVR,10.1356,317
+Hitter,2000,Blend + gated,Potential (best of next 3),9.1978,268
+Hitter,2000,Blend + gated,Projected OVR (next season),8.8519,243
+Hitter,2000,Blend,HR,5.7042,317
+Hitter,2000,Blend,OPS,0.0745,317
+Hitter,2000,Blend,OVR,9.7666,317
+Hitter,2000,Blend,Potential (best of next 3),9.1866,268
+Hitter,2000,Blend,Projected OVR (next season),8.8519,243
+Hitter,2000,Random forest,HR,5.766,317
+Hitter,2000,Random forest,OPS,0.0804,317
+Hitter,2000,Random forest,OVR,11.2555,317
+Hitter,2000,Random forest,Potential (best of next 3),9.5784,268
+Hitter,2000,Random forest,Projected OVR (next season),9.0041,243
+Hitter,2000,Linear (Ridge),HR,5.7004,317
+Hitter,2000,Linear (Ridge),OPS,0.0798,317
+Hitter,2000,Linear (Ridge),OVR,10.7382,317
+Hitter,2000,Linear (Ridge),Potential (best of next 3),9.041,268
+Hitter,2000,Linear (Ridge),Projected OVR (next season),8.8107,243
+Hitter,2000,Previous season,HR,6.4132,317
+Hitter,2000,Previous season,OPS,0.0827,317
+Hitter,2000,Previous season,OVR,10.776,317
+Hitter,2000,Previous season,Potential (best of next 3),11.4739,268
+Hitter,2000,Previous season,Projected OVR (next season),10.7942,243
+Hitter,2001,Blend + gated,HR,5.5398,303
+Hitter,2001,Blend + gated,OPS,0.0678,303
+Hitter,2001,Blend + gated,OVR,8.67,303
+Hitter,2001,Blend + gated,Potential (best of next 3),9.3386,251
+Hitter,2001,Blend + gated,Projected OVR (next season),9.1379,232
+Hitter,2001,Blend,HR,5.5398,303
+Hitter,2001,Blend,OPS,0.0678,303
+Hitter,2001,Blend,OVR,8.3597,303
+Hitter,2001,Blend,Potential (best of next 3),9.3466,251
+Hitter,2001,Blend,Projected OVR (next season),9.1379,232
+Hitter,2001,Random forest,HR,5.5843,303
+Hitter,2001,Random forest,OPS,0.0718,303
+Hitter,2001,Random forest,OVR,9.637,303
+Hitter,2001,Random forest,Potential (best of next 3),9.3586,251
+Hitter,2001,Random forest,Projected OVR (next season),9.0474,232
+Hitter,2001,Linear (Ridge),HR,5.5576,303
+Hitter,2001,Linear (Ridge),OPS,0.0715,303
+Hitter,2001,Linear (Ridge),OVR,9.3762,303
+Hitter,2001,Linear (Ridge),Potential (best of next 3),9.49,251
+Hitter,2001,Linear (Ridge),Projected OVR (next season),9.3362,232
+Hitter,2001,Previous season,HR,6.0132,303
+Hitter,2001,Previous season,OPS,0.0869,303
+Hitter,2001,Previous season,OVR,9.8911,303
+Hitter,2001,Previous season,Potential (best of next 3),11.6295,251
+Hitter,2001,Previous season,Projected OVR (next season),11.3836,232
+Hitter,2002,Blend + gated,HR,4.7971,299
+Hitter,2002,Blend + gated,OPS,0.0611,299
+Hitter,2002,Blend + gated,OVR,8.1906,299
+Hitter,2002,Blend + gated,Potential (best of next 3),9.3651,252
+Hitter,2002,Blend + gated,Projected OVR (next season),9.2445,229
+Hitter,2002,Blend,HR,4.7971,299
+Hitter,2002,Blend,OPS,0.0611,299
+Hitter,2002,Blend,OVR,7.7023,299
+Hitter,2002,Blend,Potential (best of next 3),9.3651,252
+Hitter,2002,Blend,Projected OVR (next season),9.2445,229
+Hitter,2002,Random forest,HR,4.8649,299
+Hitter,2002,Random forest,OPS,0.0638,299
+Hitter,2002,Random forest,OVR,9.5318,299
+Hitter,2002,Random forest,Potential (best of next 3),9.7778,252
+Hitter,2002,Random forest,Projected OVR (next season),9.4629,229
+Hitter,2002,Linear (Ridge),HR,4.7949,299
+Hitter,2002,Linear (Ridge),OPS,0.0642,299
+Hitter,2002,Linear (Ridge),OVR,9.0602,299
+Hitter,2002,Linear (Ridge),Potential (best of next 3),9.2817,252
+Hitter,2002,Linear (Ridge),Projected OVR (next season),9.1659,229
+Hitter,2002,Previous season,HR,5.505,299
+Hitter,2002,Previous season,OPS,0.077,299
+Hitter,2002,Previous season,OVR,9.2508,299
+Hitter,2002,Previous season,Potential (best of next 3),11.8056,252
+Hitter,2002,Previous season,Projected OVR (next season),10.5153,229
+Hitter,2003,Blend + gated,HR,5.3757,288
+Hitter,2003,Blend + gated,OPS,0.0646,288
+Hitter,2003,Blend + gated,OVR,9.8646,288
+Hitter,2003,Blend + gated,Potential (best of next 3),9.581,253
+Hitter,2003,Blend + gated,Projected OVR (next season),10.0214,234
+Hitter,2003,Blend,HR,5.3757,288
+Hitter,2003,Blend,OPS,0.0646,288
+Hitter,2003,Blend,OVR,9.3299,288
+Hitter,2003,Blend,Potential (best of next 3),9.581,253
+Hitter,2003,Blend,Projected OVR (next season),10.0214,234
+Hitter,2003,Random forest,HR,5.4561,288
+Hitter,2003,Random forest,OPS,0.0716,288
+Hitter,2003,Random forest,OVR,11.3472,288
+Hitter,2003,Random forest,Potential (best of next 3),10.004,253
+Hitter,2003,Random forest,Projected OVR (next season),10.2179,234
+Hitter,2003,Linear (Ridge),HR,5.371,288
+Hitter,2003,Linear (Ridge),OPS,0.0712,288
+Hitter,2003,Linear (Ridge),OVR,10.9062,288
+Hitter,2003,Linear (Ridge),Potential (best of next 3),9.4901,253
+Hitter,2003,Linear (Ridge),Projected OVR (next season),9.9487,234
+Hitter,2003,Previous season,HR,5.7986,288
+Hitter,2003,Previous season,OPS,0.0796,288
+Hitter,2003,Previous season,OVR,10.2743,288
+Hitter,2003,Previous season,Potential (best of next 3),12.0988,253
+Hitter,2003,Previous season,Projected OVR (next season),11.594,234
+Hitter,2004,Blend + gated,HR,5.7792,303
+Hitter,2004,Blend + gated,OPS,0.0678,303
+Hitter,2004,Blend + gated,OVR,10.5677,303
+Hitter,2004,Blend + gated,Potential (best of next 3),9.6269,260
+Hitter,2004,Blend + gated,Projected OVR (next season),9.1417,240
+Hitter,2004,Blend,HR,5.7792,303
+Hitter,2004,Blend,OPS,0.0678,303
+Hitter,2004,Blend,OVR,9.8449,303
+Hitter,2004,Blend,Potential (best of next 3),9.6231,260
+Hitter,2004,Blend,Projected OVR (next season),9.1417,240
+Hitter,2004,Random forest,HR,5.8052,303
+Hitter,2004,Random forest,OPS,0.074,303
+Hitter,2004,Random forest,OVR,11.7426,303
+Hitter,2004,Random forest,Potential (best of next 3),9.9385,260
+Hitter,2004,Random forest,Projected OVR (next season),9.3083,240
+Hitter,2004,Linear (Ridge),HR,5.8136,303
+Hitter,2004,Linear (Ridge),OPS,0.0741,303
+Hitter,2004,Linear (Ridge),OVR,11.4356,303
+Hitter,2004,Linear (Ridge),Potential (best of next 3),9.4346,260
+Hitter,2004,Linear (Ridge),Projected OVR (next season),9.125,240
+Hitter,2004,Previous season,HR,6.3366,303
+Hitter,2004,Previous season,OPS,0.0806,303
+Hitter,2004,Previous season,OVR,11.2211,303
+Hitter,2004,Previous season,Potential (best of next 3),12.7962,260
+Hitter,2004,Previous season,Projected OVR (next season),12.3042,240
+Hitter,2005,Blend + gated,HR,5.5642,287
+Hitter,2005,Blend + gated,OPS,0.0605,287
+Hitter,2005,Blend + gated,OVR,9.0035,287
+Hitter,2005,Blend + gated,Potential (best of next 3),8.7642,246
+Hitter,2005,Blend + gated,Projected OVR (next season),9.469,226
+Hitter,2005,Blend,HR,5.5642,287
+Hitter,2005,Blend,OPS,0.0605,287
+Hitter,2005,Blend,OVR,8.8676,287
+Hitter,2005,Blend,Potential (best of next 3),8.748,246
+Hitter,2005,Blend,Projected OVR (next season),9.469,226
+Hitter,2005,Random forest,HR,5.597,287
+Hitter,2005,Random forest,OPS,0.0648,287
+Hitter,2005,Random forest,OVR,10.0732,287
+Hitter,2005,Random forest,Potential (best of next 3),9.0081,246
+Hitter,2005,Random forest,Projected OVR (next season),9.5487,226
+Hitter,2005,Linear (Ridge),HR,5.5846,287
+Hitter,2005,Linear (Ridge),OPS,0.0649,287
+Hitter,2005,Linear (Ridge),OVR,9.9582,287
+Hitter,2005,Linear (Ridge),Potential (best of next 3),8.813,246
+Hitter,2005,Linear (Ridge),Projected OVR (next season),9.3894,226
+Hitter,2005,Previous season,HR,6.1777,287
+Hitter,2005,Previous season,OPS,0.0744,287
+Hitter,2005,Previous season,OVR,10.1498,287
+Hitter,2005,Previous season,Potential (best of next 3),11.122,246
+Hitter,2005,Previous season,Projected OVR (next season),11.4558,226
+Pitcher,2000,Blend,ERA,1.055,301
+Pitcher,2000,Blend,K%,2.5493,301
+Pitcher,2000,Blend,OVR,6.6578,301
+Pitcher,2000,Blend,Potential (best of this + next 3),5.8405,301
+Pitcher,2000,Blend,Projected OVR (next season),6.0969,227
+Pitcher,2000,Blend,WHIP,0.1687,301
+Pitcher,2000,Random forest,ERA,1.1434,301
+Pitcher,2000,Random forest,K%,2.6801,301
+Pitcher,2000,Random forest,OVR,7.3953,301
+Pitcher,2000,Random forest,Potential (best of this + next 3),5.897,301
+Pitcher,2000,Random forest,Projected OVR (next season),6.1145,227
+Pitcher,2000,Random forest,WHIP,0.182,301
+Pitcher,2000,Linear (Ridge),ERA,1.0954,301
+Pitcher,2000,Linear (Ridge),K%,2.6373,301
+Pitcher,2000,Linear (Ridge),OVR,6.9834,301
+Pitcher,2000,Linear (Ridge),Potential (best of this + next 3),5.8771,301
+Pitcher,2000,Linear (Ridge),Projected OVR (next season),6.1101,227
+Pitcher,2000,Linear (Ridge),WHIP,0.1758,301
+Pitcher,2000,Previous season,ERA,1.355,301
+Pitcher,2000,Previous season,K%,2.8577,301
+Pitcher,2000,Previous season,OVR,8.0764,301
+Pitcher,2000,Previous season,Potential (best of this + next 3),7.9103,301
+Pitcher,2000,Previous season,Projected OVR (next season),7.533,227
+Pitcher,2000,Previous season,WHIP,0.2113,301
+Pitcher,2001,Blend,ERA,0.9977,291
+Pitcher,2001,Blend,K%,2.9438,291
+Pitcher,2001,Blend,OVR,5.9897,291
+Pitcher,2001,Blend,Potential (best of this + next 3),5.7079,291
+Pitcher,2001,Blend,Projected OVR (next season),6.2844,225
+Pitcher,2001,Blend,WHIP,0.1736,291
+Pitcher,2001,Random forest,ERA,1.2132,291
+Pitcher,2001,Random forest,K%,3.0945,291
+Pitcher,2001,Random forest,OVR,6.6186,291
+Pitcher,2001,Random forest,Potential (best of this + next 3),5.7663,291
+Pitcher,2001,Random forest,Projected OVR (next season),6.3467,225
+Pitcher,2001,Random forest,WHIP,0.2109,291
+Pitcher,2001,Linear (Ridge),ERA,1.0893,291
+Pitcher,2001,Linear (Ridge),K%,3.0268,291
+Pitcher,2001,Linear (Ridge),OVR,6.2509,291
+Pitcher,2001,Linear (Ridge),Potential (best of this + next 3),5.6529,291
+Pitcher,2001,Linear (Ridge),Projected OVR (next season),6.2978,225
+Pitcher,2001,Linear (Ridge),WHIP,0.189,291
+Pitcher,2001,Previous season,ERA,1.2066,291
+Pitcher,2001,Previous season,K%,3.2258,291
+Pitcher,2001,Previous season,OVR,7.6117,291
+Pitcher,2001,Previous season,Potential (best of this + next 3),7.7251,291
+Pitcher,2001,Previous season,Projected OVR (next season),7.8267,225
+Pitcher,2001,Previous season,WHIP,0.207,291
+Pitcher,2002,Blend,ERA,1.0057,298
+Pitcher,2002,Blend,K%,2.658,298
+Pitcher,2002,Blend,OVR,6.1577,298
+Pitcher,2002,Blend,Potential (best of this + next 3),5.5369,298
+Pitcher,2002,Blend,Projected OVR (next season),6.1535,215
+Pitcher,2002,Blend,WHIP,0.1645,298
+Pitcher,2002,Random forest,ERA,1.2104,298
+Pitcher,2002,Random forest,K%,2.6719,298
+Pitcher,2002,Random forest,OVR,6.7315,298
+Pitcher,2002,Random forest,Potential (best of this + next 3),5.6174,298
+Pitcher,2002,Random forest,Projected OVR (next season),6.1581,215
+Pitcher,2002,Random forest,WHIP,0.1846,298
+Pitcher,2002,Linear (Ridge),ERA,1.0434,298
+Pitcher,2002,Linear (Ridge),K%,2.7046,298
+Pitcher,2002,Linear (Ridge),OVR,6.3456,298
+Pitcher,2002,Linear (Ridge),Potential (best of this + next 3),5.5436,298
+Pitcher,2002,Linear (Ridge),Projected OVR (next season),6.2465,215
+Pitcher,2002,Linear (Ridge),WHIP,0.168,298
+Pitcher,2002,Previous season,ERA,1.1243,298
+Pitcher,2002,Previous season,K%,3.0788,298
+Pitcher,2002,Previous season,OVR,6.9698,298
+Pitcher,2002,Previous season,Potential (best of this + next 3),6.8523,298
+Pitcher,2002,Previous season,Projected OVR (next season),7.5488,215
+Pitcher,2002,Previous season,WHIP,0.1951,298
+Pitcher,2003,Blend,ERA,0.9998,292
+Pitcher,2003,Blend,K%,2.7621,292
+Pitcher,2003,Blend,OVR,6.1438,292
+Pitcher,2003,Blend,Potential (best of this + next 3),5.4384,292
+Pitcher,2003,Blend,Projected OVR (next season),5.6652,230
+Pitcher,2003,Blend,WHIP,0.1626,292
+Pitcher,2003,Random forest,ERA,1.1184,292
+Pitcher,2003,Random forest,K%,2.8021,292
+Pitcher,2003,Random forest,OVR,6.6301,292
+Pitcher,2003,Random forest,Potential (best of this + next 3),5.411,292
+Pitcher,2003,Random forest,Projected OVR (next season),5.6565,230
+Pitcher,2003,Random forest,WHIP,0.1802,292
+Pitcher,2003,Linear (Ridge),ERA,1.0379,292
+Pitcher,2003,Linear (Ridge),K%,2.8225,292
+Pitcher,2003,Linear (Ridge),OVR,6.4521,292
+Pitcher,2003,Linear (Ridge),Potential (best of this + next 3),5.4726,292
+Pitcher,2003,Linear (Ridge),Projected OVR (next season),5.6826,230
+Pitcher,2003,Linear (Ridge),WHIP,0.1687,292
+Pitcher,2003,Previous season,ERA,1.2624,292
+Pitcher,2003,Previous season,K%,3.0525,292
+Pitcher,2003,Previous season,OVR,7.2295,292
+Pitcher,2003,Previous season,Potential (best of this + next 3),7.1541,292
+Pitcher,2003,Previous season,Projected OVR (next season),7.0043,230
+Pitcher,2003,Previous season,WHIP,0.1957,292
+Pitcher,2004,Blend,ERA,0.9763,301
+Pitcher,2004,Blend,K%,2.7497,301
+Pitcher,2004,Blend,OVR,6.2326,301
+Pitcher,2004,Blend,Potential (best of this + next 3),5.5249,301
+Pitcher,2004,Blend,Projected OVR (next season),6.918,244
+Pitcher,2004,Blend,WHIP,0.1549,301
+Pitcher,2004,Random forest,ERA,1.1539,301
+Pitcher,2004,Random forest,K%,2.8994,301
+Pitcher,2004,Random forest,OVR,6.7741,301
+Pitcher,2004,Random forest,Potential (best of this + next 3),5.5847,301
+Pitcher,2004,Random forest,Projected OVR (next season),7.041,244
+Pitcher,2004,Random forest,WHIP,0.1723,301
+Pitcher,2004,Linear (Ridge),ERA,1.0309,301
+Pitcher,2004,Linear (Ridge),K%,2.8559,301
+Pitcher,2004,Linear (Ridge),OVR,6.6645,301
+Pitcher,2004,Linear (Ridge),Potential (best of this + next 3),5.5183,301
+Pitcher,2004,Linear (Ridge),Projected OVR (next season),6.877,244
+Pitcher,2004,Linear (Ridge),WHIP,0.1603,301
+Pitcher,2004,Previous season,ERA,1.2526,301
+Pitcher,2004,Previous season,K%,3.1282,301
+Pitcher,2004,Previous season,OVR,7.4651,301
+Pitcher,2004,Previous season,Potential (best of this + next 3),7.4452,301
+Pitcher,2004,Previous season,Projected OVR (next season),8.2295,244
+Pitcher,2004,Previous season,WHIP,0.1924,301
+Pitcher,2005,Blend,ERA,1.0542,311
+Pitcher,2005,Blend,K%,2.7966,311
+Pitcher,2005,Blend,OVR,6.5852,311
+Pitcher,2005,Blend,Potential (best of this + next 3),5.7299,311
+Pitcher,2005,Blend,Projected OVR (next season),6.0331,242
+Pitcher,2005,Blend,WHIP,0.175,311
+Pitcher,2005,Random forest,ERA,1.2627,311
+Pitcher,2005,Random forest,K%,2.814,311
+Pitcher,2005,Random forest,OVR,6.8135,311
+Pitcher,2005,Random forest,Potential (best of this + next 3),5.7814,311
+Pitcher,2005,Random forest,Projected OVR (next season),6.0579,242
+Pitcher,2005,Random forest,WHIP,0.2071,311
+Pitcher,2005,Linear (Ridge),ERA,1.1,311
+Pitcher,2005,Linear (Ridge),K%,2.8646,311
+Pitcher,2005,Linear (Ridge),OVR,6.6077,311
+Pitcher,2005,Linear (Ridge),Potential (best of this + next 3),5.6688,311
+Pitcher,2005,Linear (Ridge),Projected OVR (next season),6.0331,242
+Pitcher,2005,Linear (Ridge),WHIP,0.1831,311
+Pitcher,2005,Previous season,ERA,1.2391,311
+Pitcher,2005,Previous season,K%,3.197,311
+Pitcher,2005,Previous season,OVR,7.7653,311
+Pitcher,2005,Previous season,Potential (best of this + next 3),7.2315,311
+Pitcher,2005,Previous season,Projected OVR (next season),7.5165,242
+Pitcher,2005,Previous season,WHIP,0.2016,311
+Hitter,2006,Blend + gated,HR,5.8436,293
+Hitter,2006,Blend + gated,OPS,0.0699,293
+Hitter,2006,Blend + gated,OVR,9.5222,293
+Hitter,2006,Blend + gated,Potential (best of next 3),9.6951,246
+Hitter,2006,Blend + gated,Projected OVR (next season),9.7467,229
+Hitter,2006,Blend,HR,5.8436,293
+Hitter,2006,Blend,OPS,0.0699,293
+Hitter,2006,Blend,OVR,9.2218,293
+Hitter,2006,Blend,Potential (best of next 3),9.7073,246
+Hitter,2006,Blend,Projected OVR (next season),9.7467,229
+Hitter,2006,Random forest,HR,5.9087,293
+Hitter,2006,Random forest,OPS,0.0751,293
+Hitter,2006,Random forest,OVR,11.0273,293
+Hitter,2006,Random forest,Potential (best of next 3),10.1382,246
+Hitter,2006,Random forest,Projected OVR (next season),9.8952,229
+Hitter,2006,Linear (Ridge),HR,5.815,293
+Hitter,2006,Linear (Ridge),OPS,0.0755,293
+Hitter,2006,Linear (Ridge),OVR,10.7099,293
+Hitter,2006,Linear (Ridge),Potential (best of next 3),9.8252,246
+Hitter,2006,Linear (Ridge),Projected OVR (next season),9.7118,229
+Hitter,2006,Previous season,HR,6.1911,293
+Hitter,2006,Previous season,OPS,0.0775,293
+Hitter,2006,Previous season,OVR,10.3106,293
+Hitter,2006,Previous season,Potential (best of next 3),12.0528,246
+Hitter,2006,Previous season,Projected OVR (next season),11.9563,229
+Hitter,2007,Blend + gated,HR,4.832,295
+Hitter,2007,Blend + gated,OPS,0.0621,295
+Hitter,2007,Blend + gated,OVR,8.3831,295
+Hitter,2007,Blend + gated,Potential (best of next 3),8.6091,243
+Hitter,2007,Blend + gated,Projected OVR (next season),9.1528,229
+Hitter,2007,Blend,HR,4.832,295
+Hitter,2007,Blend,OPS,0.0621,295
+Hitter,2007,Blend,OVR,8.2305,295
+Hitter,2007,Blend,Potential (best of next 3),8.6091,243
+Hitter,2007,Blend,Projected OVR (next season),9.1528,229
+Hitter,2007,Random forest,HR,4.8086,295
+Hitter,2007,Random forest,OPS,0.0681,295
+Hitter,2007,Random forest,OVR,9.0305,295
+Hitter,2007,Random forest,Potential (best of next 3),8.7531,243
+Hitter,2007,Random forest,Projected OVR (next season),9.131,229
+Hitter,2007,Linear (Ridge),HR,4.919,295
+Hitter,2007,Linear (Ridge),OPS,0.0662,295
+Hitter,2007,Linear (Ridge),OVR,8.9661,295
+Hitter,2007,Linear (Ridge),Potential (best of next 3),8.7531,243
+Hitter,2007,Linear (Ridge),Projected OVR (next season),9.214,229
+Hitter,2007,Previous season,HR,5.9322,295
+Hitter,2007,Previous season,OPS,0.0775,295
+Hitter,2007,Previous season,OVR,9.6271,295
+Hitter,2007,Previous season,Potential (best of next 3),11.6255,243
+Hitter,2007,Previous season,Projected OVR (next season),11.9432,229
+Hitter,2008,Blend + gated,HR,5.1325,299
+Hitter,2008,Blend + gated,OPS,0.0638,299
+Hitter,2008,Blend + gated,OVR,9.5686,299
+Hitter,2008,Blend + gated,Potential (best of next 3),8.7829,258
+Hitter,2008,Blend + gated,Projected OVR (next season),10.0,238
+Hitter,2008,Blend,HR,5.1325,299
+Hitter,2008,Blend,OPS,0.0638,299
+Hitter,2008,Blend,OVR,9.1271,299
+Hitter,2008,Blend,Potential (best of next 3),8.7829,258
+Hitter,2008,Blend,Projected OVR (next season),10.0,238
+Hitter,2008,Random forest,HR,5.1907,299
+Hitter,2008,Random forest,OPS,0.0678,299
+Hitter,2008,Random forest,OVR,10.1037,299
+Hitter,2008,Random forest,Potential (best of next 3),8.8605,258
+Hitter,2008,Random forest,Projected OVR (next season),9.9328,238
+Hitter,2008,Linear (Ridge),HR,5.1048,299
+Hitter,2008,Linear (Ridge),OPS,0.0673,299
+Hitter,2008,Linear (Ridge),OVR,10.0167,299
+Hitter,2008,Linear (Ridge),Potential (best of next 3),9.0,258
+Hitter,2008,Linear (Ridge),Projected OVR (next season),10.0882,238
+Hitter,2008,Previous season,HR,5.6622,299
+Hitter,2008,Previous season,OPS,0.0812,299
+Hitter,2008,Previous season,OVR,10.408,299
+Hitter,2008,Previous season,Potential (best of next 3),11.4651,258
+Hitter,2008,Previous season,Projected OVR (next season),11.7899,238
+Hitter,2009,Blend + gated,HR,5.676,304
+Hitter,2009,Blend + gated,OPS,0.0653,304
+Hitter,2009,Blend + gated,OVR,10.4145,304
+Hitter,2009,Blend + gated,Potential (best of next 3),9.6957,253
+Hitter,2009,Blend + gated,Projected OVR (next season),9.3519,233
+Hitter,2009,Blend,HR,5.676,304
+Hitter,2009,Blend,OPS,0.0653,304
+Hitter,2009,Blend,OVR,9.7862,304
+Hitter,2009,Blend,Potential (best of next 3),9.6917,253
+Hitter,2009,Blend,Projected OVR (next season),9.3519,233
+Hitter,2009,Random forest,HR,5.6833,304
+Hitter,2009,Random forest,OPS,0.0708,304
+Hitter,2009,Random forest,OVR,11.4112,304
+Hitter,2009,Random forest,Potential (best of next 3),9.8577,253
+Hitter,2009,Random forest,Projected OVR (next season),9.4335,233
+Hitter,2009,Linear (Ridge),HR,5.7409,304
+Hitter,2009,Linear (Ridge),OPS,0.0708,304
+Hitter,2009,Linear (Ridge),OVR,11.2434,304
+Hitter,2009,Linear (Ridge),Potential (best of next 3),9.7431,253
+Hitter,2009,Linear (Ridge),Projected OVR (next season),9.382,233
+Hitter,2009,Previous season,HR,6.3947,304
+Hitter,2009,Previous season,OPS,0.0807,304
+Hitter,2009,Previous season,OVR,11.3224,304
+Hitter,2009,Previous season,Potential (best of next 3),12.7826,253
+Hitter,2009,Previous season,Projected OVR (next season),12.1202,233
+Hitter,2010,Blend + gated,HR,5.2528,290
+Hitter,2010,Blend + gated,OPS,0.0647,290
+Hitter,2010,Blend + gated,OVR,8.8483,290
+Hitter,2010,Blend + gated,Potential (best of next 3),9.3515,239
+Hitter,2010,Blend + gated,Projected OVR (next season),9.157,223
+Hitter,2010,Blend,HR,5.2528,290
+Hitter,2010,Blend,OPS,0.0647,290
+Hitter,2010,Blend,OVR,8.5586,290
+Hitter,2010,Blend,Potential (best of next 3),9.3515,239
+Hitter,2010,Blend,Projected OVR (next season),9.157,223
+Hitter,2010,Random forest,HR,5.2857,290
+Hitter,2010,Random forest,OPS,0.0659,290
+Hitter,2010,Random forest,OVR,9.4621,290
+Hitter,2010,Random forest,Potential (best of next 3),9.4059,239
+Hitter,2010,Random forest,Projected OVR (next season),9.2511,223
+Hitter,2010,Linear (Ridge),HR,5.2615,290
+Hitter,2010,Linear (Ridge),OPS,0.0668,290
+Hitter,2010,Linear (Ridge),OVR,9.5414,290
+Hitter,2010,Linear (Ridge),Potential (best of next 3),9.4812,239
+Hitter,2010,Linear (Ridge),Projected OVR (next season),9.2197,223
+Hitter,2010,Previous season,HR,5.8828,290
+Hitter,2010,Previous season,OPS,0.0787,290
+Hitter,2010,Previous season,OVR,10.569,290
+Hitter,2010,Previous season,Potential (best of next 3),11.3096,239
+Hitter,2010,Previous season,Projected OVR (next season),11.7489,223
+Hitter,2011,Blend + gated,HR,4.8519,294
+Hitter,2011,Blend + gated,OPS,0.0652,294
+Hitter,2011,Blend + gated,OVR,9.0374,294
+Hitter,2011,Blend + gated,Potential (best of next 3),8.6624,234
+Hitter,2011,Blend + gated,Projected OVR (next season),8.9384,211
+Hitter,2011,Blend,HR,4.8519,294
+Hitter,2011,Blend,OPS,0.0652,294
+Hitter,2011,Blend,OVR,8.6667,294
+Hitter,2011,Blend,Potential (best of next 3),8.6709,234
+Hitter,2011,Blend,Projected OVR (next season),8.9384,211
+Hitter,2011,Random forest,HR,4.8957,294
+Hitter,2011,Random forest,OPS,0.0674,294
+Hitter,2011,Random forest,OVR,9.9966,294
+Hitter,2011,Random forest,Potential (best of next 3),8.7521,234
+Hitter,2011,Random forest,Projected OVR (next season),9.1043,211
+Hitter,2011,Linear (Ridge),HR,4.8424,294
+Hitter,2011,Linear (Ridge),OPS,0.0651,294
+Hitter,2011,Linear (Ridge),OVR,9.7517,294
+Hitter,2011,Linear (Ridge),Potential (best of next 3),8.6496,234
+Hitter,2011,Linear (Ridge),Projected OVR (next season),8.8483,211
+Hitter,2011,Previous season,HR,5.5068,294
+Hitter,2011,Previous season,OPS,0.0809,294
+Hitter,2011,Previous season,OVR,10.0544,294
+Hitter,2011,Previous season,Potential (best of next 3),10.7265,234
+Hitter,2011,Previous season,Projected OVR (next season),10.5877,211
+Pitcher,2006,Blend,ERA,1.0062,311
+Pitcher,2006,Blend,K%,2.8785,311
+Pitcher,2006,Blend,OVR,6.3698,311
+Pitcher,2006,Blend,Potential (best of this + next 3),5.7974,311
+Pitcher,2006,Blend,Projected OVR (next season),6.2697,241
+Pitcher,2006,Blend,WHIP,0.1719,311
+Pitcher,2006,Random forest,ERA,1.1506,311
+Pitcher,2006,Random forest,K%,2.992,311
+Pitcher,2006,Random forest,OVR,6.791,311
+Pitcher,2006,Random forest,Potential (best of this + next 3),5.8617,311
+Pitcher,2006,Random forest,Projected OVR (next season),6.3029,241
+Pitcher,2006,Random forest,WHIP,0.1799,311
+Pitcher,2006,Linear (Ridge),ERA,1.0393,311
+Pitcher,2006,Linear (Ridge),K%,2.9819,311
+Pitcher,2006,Linear (Ridge),OVR,6.7106,311
+Pitcher,2006,Linear (Ridge),Potential (best of this + next 3),5.881,311
+Pitcher,2006,Linear (Ridge),Projected OVR (next season),6.2946,241
+Pitcher,2006,Linear (Ridge),WHIP,0.171,311
+Pitcher,2006,Previous season,ERA,1.3279,311
+Pitcher,2006,Previous season,K%,3.0996,311
+Pitcher,2006,Previous season,OVR,7.7685,311
+Pitcher,2006,Previous season,Potential (best of this + next 3),7.8682,311
+Pitcher,2006,Previous season,Projected OVR (next season),8.2282,241
+Pitcher,2006,Previous season,WHIP,0.2135,311
+Pitcher,2007,Blend,ERA,1.0225,318
+Pitcher,2007,Blend,K%,2.863,318
+Pitcher,2007,Blend,OVR,6.3019,318
+Pitcher,2007,Blend,Potential (best of this + next 3),5.1824,318
+Pitcher,2007,Blend,Projected OVR (next season),6.3235,238
+Pitcher,2007,Blend,WHIP,0.1693,318
+Pitcher,2007,Random forest,ERA,1.2593,318
+Pitcher,2007,Random forest,K%,2.9155,318
+Pitcher,2007,Random forest,OVR,7.0723,318
+Pitcher,2007,Random forest,Potential (best of this + next 3),5.2673,318
+Pitcher,2007,Random forest,Projected OVR (next season),6.2857,238
+Pitcher,2007,Random forest,WHIP,0.1983,318
+Pitcher,2007,Linear (Ridge),ERA,1.1097,318
+Pitcher,2007,Linear (Ridge),K%,2.959,318
+Pitcher,2007,Linear (Ridge),OVR,6.717,318
+Pitcher,2007,Linear (Ridge),Potential (best of this + next 3),5.2107,318
+Pitcher,2007,Linear (Ridge),Projected OVR (next season),6.3277,238
+Pitcher,2007,Linear (Ridge),WHIP,0.1801,318
+Pitcher,2007,Previous season,ERA,1.2281,318
+Pitcher,2007,Previous season,K%,3.1935,318
+Pitcher,2007,Previous season,OVR,7.3931,318
+Pitcher,2007,Previous season,Potential (best of this + next 3),7.1289,318
+Pitcher,2007,Previous season,Projected OVR (next season),7.6807,238
+Pitcher,2007,Previous season,WHIP,0.1967,318
+Pitcher,2008,Blend,ERA,1.0182,300
+Pitcher,2008,Blend,K%,2.8037,300
+Pitcher,2008,Blend,OVR,6.25,300
+Pitcher,2008,Blend,Potential (best of this + next 3),5.3433,300
+Pitcher,2008,Blend,Projected OVR (next season),6.4831,236
+Pitcher,2008,Blend,WHIP,0.17,300
+Pitcher,2008,Random forest,ERA,1.2717,300
+Pitcher,2008,Random forest,K%,2.9821,300
+Pitcher,2008,Random forest,OVR,6.7933,300
+Pitcher,2008,Random forest,Potential (best of this + next 3),5.3667,300
+Pitcher,2008,Random forest,Projected OVR (next season),6.5381,236
+Pitcher,2008,Random forest,WHIP,0.1993,300
+Pitcher,2008,Linear (Ridge),ERA,1.1085,300
+Pitcher,2008,Linear (Ridge),K%,2.9243,300
+Pitcher,2008,Linear (Ridge),OVR,6.6767,300
+Pitcher,2008,Linear (Ridge),Potential (best of this + next 3),5.3567,300
+Pitcher,2008,Linear (Ridge),Projected OVR (next season),6.5551,236
+Pitcher,2008,Linear (Ridge),WHIP,0.1775,300
+Pitcher,2008,Previous season,ERA,1.1899,300
+Pitcher,2008,Previous season,K%,3.2304,300
+Pitcher,2008,Previous season,OVR,7.2967,300
+Pitcher,2008,Previous season,Potential (best of this + next 3),6.9,300
+Pitcher,2008,Previous season,Projected OVR (next season),8.1186,236
+Pitcher,2008,Previous season,WHIP,0.2053,300
+Pitcher,2009,Blend,ERA,1.0276,314
+Pitcher,2009,Blend,K%,3.2569,314
+Pitcher,2009,Blend,OVR,6.6752,314
+Pitcher,2009,Blend,Potential (best of this + next 3),6.086,314
+Pitcher,2009,Blend,Projected OVR (next season),6.4876,242
+Pitcher,2009,Blend,WHIP,0.1867,314
+Pitcher,2009,Random forest,ERA,1.2307,314
+Pitcher,2009,Random forest,K%,3.3595,314
+Pitcher,2009,Random forest,OVR,7.2643,314
+Pitcher,2009,Random forest,Potential (best of this + next 3),6.1624,314
+Pitcher,2009,Random forest,Projected OVR (next season),6.4959,242
+Pitcher,2009,Random forest,WHIP,0.2068,314
+Pitcher,2009,Linear (Ridge),ERA,1.1022,314
+Pitcher,2009,Linear (Ridge),K%,3.3321,314
+Pitcher,2009,Linear (Ridge),OVR,7.0764,314
+Pitcher,2009,Linear (Ridge),Potential (best of this + next 3),6.1019,314
+Pitcher,2009,Linear (Ridge),Projected OVR (next season),6.5702,242
+Pitcher,2009,Linear (Ridge),WHIP,0.1901,314
+Pitcher,2009,Previous season,ERA,1.2864,314
+Pitcher,2009,Previous season,K%,3.6836,314
+Pitcher,2009,Previous season,OVR,8.0127,314
+Pitcher,2009,Previous season,Potential (best of this + next 3),7.5924,314
+Pitcher,2009,Previous season,Projected OVR (next season),8.1736,242
+Pitcher,2009,Previous season,WHIP,0.2191,314
+Pitcher,2010,Blend,ERA,1.0092,325
+Pitcher,2010,Blend,K%,2.9099,325
+Pitcher,2010,Blend,OVR,6.1015,325
+Pitcher,2010,Blend,Potential (best of this + next 3),5.3754,325
+Pitcher,2010,Blend,Projected OVR (next season),6.3831,248
+Pitcher,2010,Blend,WHIP,0.1741,325
+Pitcher,2010,Random forest,ERA,1.3686,325
+Pitcher,2010,Random forest,K%,3.0588,325
+Pitcher,2010,Random forest,OVR,6.7169,325
+Pitcher,2010,Random forest,Potential (best of this + next 3),5.4092,325
+Pitcher,2010,Random forest,Projected OVR (next season),6.5282,248
+Pitcher,2010,Random forest,WHIP,0.2075,325
+Pitcher,2010,Linear (Ridge),ERA,1.1258,325
+Pitcher,2010,Linear (Ridge),K%,2.9638,325
+Pitcher,2010,Linear (Ridge),OVR,6.36,325
+Pitcher,2010,Linear (Ridge),Potential (best of this + next 3),5.3846,325
+Pitcher,2010,Linear (Ridge),Projected OVR (next season),6.3629,248
+Pitcher,2010,Linear (Ridge),WHIP,0.1872,325
+Pitcher,2010,Previous season,ERA,1.1439,325
+Pitcher,2010,Previous season,K%,3.1049,325
+Pitcher,2010,Previous season,OVR,7.2062,325
+Pitcher,2010,Previous season,Potential (best of this + next 3),7.0338,325
+Pitcher,2010,Previous season,Projected OVR (next season),8.0081,248
+Pitcher,2010,Previous season,WHIP,0.2047,325
+Pitcher,2011,Blend,ERA,0.9973,307
+Pitcher,2011,Blend,K%,2.8533,307
+Pitcher,2011,Blend,OVR,6.0293,307
+Pitcher,2011,Blend,Potential (best of this + next 3),5.4788,307
+Pitcher,2011,Blend,Projected OVR (next season),6.2297,222
+Pitcher,2011,Blend,WHIP,0.1755,307
+Pitcher,2011,Random forest,ERA,1.1758,307
+Pitcher,2011,Random forest,K%,2.9039,307
+Pitcher,2011,Random forest,OVR,6.5244,307
+Pitcher,2011,Random forest,Potential (best of this + next 3),5.4658,307
+Pitcher,2011,Random forest,Projected OVR (next season),6.2252,222
+Pitcher,2011,Random forest,WHIP,0.1943,307
+Pitcher,2011,Linear (Ridge),ERA,1.0816,307
+Pitcher,2011,Linear (Ridge),K%,2.9551,307
+Pitcher,2011,Linear (Ridge),OVR,6.2932,307
+Pitcher,2011,Linear (Ridge),Potential (best of this + next 3),5.4886,307
+Pitcher,2011,Linear (Ridge),Projected OVR (next season),6.2207,222
+Pitcher,2011,Linear (Ridge),WHIP,0.1851,307
+Pitcher,2011,Previous season,ERA,1.1412,307
+Pitcher,2011,Previous season,K%,3.4482,307
+Pitcher,2011,Previous season,OVR,7.1531,307
+Pitcher,2011,Previous season,Potential (best of this + next 3),6.9381,307
+Pitcher,2011,Previous season,Projected OVR (next season),7.3468,222
+Pitcher,2011,Previous season,WHIP,0.1998,307
+Hitter,2013,Blend + gated,HR,4.6358,294
+Hitter,2013,Blend + gated,OPS,0.0611,294
+Hitter,2013,Blend + gated,OVR,8.7347,294
+Hitter,2013,Blend + gated,Potential (best of next 3),10.06,250
+Hitter,2013,Blend + gated,Projected OVR (next season),8.9957,232
+Hitter,2013,Blend,HR,4.6358,294
+Hitter,2013,Blend,OPS,0.0611,294
+Hitter,2013,Blend,OVR,8.2041,294
+Hitter,2013,Blend,Potential (best of next 3),10.06,250
+Hitter,2013,Blend,Projected OVR (next season),8.9957,232
+Hitter,2013,Random forest,HR,4.6564,294
+Hitter,2013,Random forest,OPS,0.0656,294
+Hitter,2013,Random forest,OVR,9.7347,294
+Hitter,2013,Random forest,Potential (best of next 3),10.372,250
+Hitter,2013,Random forest,Projected OVR (next season),9.2112,232
+Hitter,2013,Linear (Ridge),HR,4.6704,294
+Hitter,2013,Linear (Ridge),OPS,0.0637,294
+Hitter,2013,Linear (Ridge),OVR,9.2823,294
+Hitter,2013,Linear (Ridge),Potential (best of next 3),9.984,250
+Hitter,2013,Linear (Ridge),Projected OVR (next season),8.9397,232
+Hitter,2013,Previous season,HR,5.3639,294
+Hitter,2013,Previous season,OPS,0.0781,294
+Hitter,2013,Previous season,OVR,9.6565,294
+Hitter,2013,Previous season,Potential (best of next 3),12.772,250
+Hitter,2013,Previous season,Projected OVR (next season),12.3707,232
+Hitter,2014,Blend + gated,HR,5.0727,289
+Hitter,2014,Blend + gated,OPS,0.0648,289
+Hitter,2014,Blend + gated,OVR,8.9516,289
+Hitter,2014,Blend + gated,Potential (best of next 3),9.4831,236
+Hitter,2014,Blend + gated,Projected OVR (next season),9.2884,215
+Hitter,2014,Blend,HR,5.0727,289
+Hitter,2014,Blend,OPS,0.0648,289
+Hitter,2014,Blend,OVR,8.6851,289
+Hitter,2014,Blend,Potential (best of next 3),9.4831,236
+Hitter,2014,Blend,Projected OVR (next season),9.2884,215
+Hitter,2014,Random forest,HR,5.1108,289
+Hitter,2014,Random forest,OPS,0.0665,289
+Hitter,2014,Random forest,OVR,9.7093,289
+Hitter,2014,Random forest,Potential (best of next 3),9.75,236
+Hitter,2014,Random forest,Projected OVR (next season),9.5023,215
+Hitter,2014,Linear (Ridge),HR,5.0681,289
+Hitter,2014,Linear (Ridge),OPS,0.0658,289
+Hitter,2014,Linear (Ridge),OVR,9.6228,289
+Hitter,2014,Linear (Ridge),Potential (best of next 3),9.5593,236
+Hitter,2014,Linear (Ridge),Projected OVR (next season),9.1674,215
+Hitter,2014,Previous season,HR,5.7163,289
+Hitter,2014,Previous season,OPS,0.0797,289
+Hitter,2014,Previous season,OVR,10.1592,289
+Hitter,2014,Previous season,Potential (best of next 3),12.7669,236
+Hitter,2014,Previous season,Projected OVR (next season),11.1535,215
+Hitter,2015,Blend + gated,HR,5.4586,285
+Hitter,2015,Blend + gated,OPS,0.0684,285
+Hitter,2015,Blend + gated,OVR,10.2246,285
+Hitter,2015,Blend + gated,Potential (best of next 3),10.0292,240
+Hitter,2015,Blend + gated,Projected OVR (next season),10.3393,224
+Hitter,2015,Blend,HR,5.4586,285
+Hitter,2015,Blend,OPS,0.0684,285
+Hitter,2015,Blend,OVR,9.7474,285
+Hitter,2015,Blend,Potential (best of next 3),10.025,240
+Hitter,2015,Blend,Projected OVR (next season),10.3393,224
+Hitter,2015,Random forest,HR,5.5495,285
+Hitter,2015,Random forest,OPS,0.0732,285
+Hitter,2015,Random forest,OVR,11.1368,285
+Hitter,2015,Random forest,Potential (best of next 3),10.1792,240
+Hitter,2015,Random forest,Projected OVR (next season),10.3571,224
+Hitter,2015,Linear (Ridge),HR,5.397,285
+Hitter,2015,Linear (Ridge),OPS,0.0727,285
+Hitter,2015,Linear (Ridge),OVR,11.214,285
+Hitter,2015,Linear (Ridge),Potential (best of next 3),10.2,240
+Hitter,2015,Linear (Ridge),Projected OVR (next season),10.4866,224
+Hitter,2015,Previous season,HR,5.6772,285
+Hitter,2015,Previous season,OPS,0.0793,285
+Hitter,2015,Previous season,OVR,10.6982,285
+Hitter,2015,Previous season,Potential (best of next 3),13.9333,240
+Hitter,2015,Previous season,Projected OVR (next season),11.8259,224
+Hitter,2016,Blend + gated,HR,6.1189,292
+Hitter,2016,Blend + gated,OPS,0.0657,292
+Hitter,2016,Blend + gated,OVR,10.0034,292
+Hitter,2016,Blend + gated,Potential (best of next 3),9.1328,241
+Hitter,2016,Blend + gated,Projected OVR (next season),8.9692,227
+Hitter,2016,Blend,HR,6.1189,292
+Hitter,2016,Blend,OPS,0.0657,292
+Hitter,2016,Blend,OVR,9.4555,292
+Hitter,2016,Blend,Potential (best of next 3),9.1245,241
+Hitter,2016,Blend,Projected OVR (next season),8.9692,227
+Hitter,2016,Random forest,HR,6.2811,292
+Hitter,2016,Random forest,OPS,0.0681,292
+Hitter,2016,Random forest,OVR,11.0753,292
+Hitter,2016,Random forest,Potential (best of next 3),9.3237,241
+Hitter,2016,Random forest,Projected OVR (next season),9.0396,227
+Hitter,2016,Linear (Ridge),HR,6.0342,292
+Hitter,2016,Linear (Ridge),OPS,0.0704,292
+Hitter,2016,Linear (Ridge),OVR,10.9212,292
+Hitter,2016,Linear (Ridge),Potential (best of next 3),9.1701,241
+Hitter,2016,Linear (Ridge),Projected OVR (next season),8.9868,227
+Hitter,2016,Previous season,HR,6.2705,292
+Hitter,2016,Previous season,OPS,0.0793,292
+Hitter,2016,Previous season,OVR,9.8596,292
+Hitter,2016,Previous season,Potential (best of next 3),12.2656,241
+Hitter,2016,Previous season,Projected OVR (next season),10.9075,227
+Hitter,2017,Blend + gated,HR,6.2154,294
+Hitter,2017,Blend + gated,OPS,0.0712,294
+Hitter,2017,Blend + gated,OVR,10.1429,294
+Hitter,2017,Blend + gated,Potential (best of next 3),9.7562,242
+Hitter,2017,Blend + gated,Projected OVR (next season),9.2933,225
+Hitter,2017,Blend,HR,6.2154,294
+Hitter,2017,Blend,OPS,0.0712,294
+Hitter,2017,Blend,OVR,9.5578,294
+Hitter,2017,Blend,Potential (best of next 3),9.7562,242
+Hitter,2017,Blend,Projected OVR (next season),9.2933,225
+Hitter,2017,Random forest,HR,6.3514,294
+Hitter,2017,Random forest,OPS,0.0749,294
+Hitter,2017,Random forest,OVR,11.2245,294
+Hitter,2017,Random forest,Potential (best of next 3),9.8388,242
+Hitter,2017,Random forest,Projected OVR (next season),9.3511,225
+Hitter,2017,Linear (Ridge),HR,6.1223,294
+Hitter,2017,Linear (Ridge),OPS,0.0777,294
+Hitter,2017,Linear (Ridge),OVR,11.0238,294
+Hitter,2017,Linear (Ridge),Potential (best of next 3),9.814,242
+Hitter,2017,Linear (Ridge),Projected OVR (next season),9.32,225
+Hitter,2017,Previous season,HR,7.0102,294
+Hitter,2017,Previous season,OPS,0.0841,294
+Hitter,2017,Previous season,OVR,11.0204,294
+Hitter,2017,Previous season,Potential (best of next 3),13.2479,242
+Hitter,2017,Previous season,Projected OVR (next season),12.3422,225
+Hitter,2018,Blend + gated,HR,5.7269,292
+Hitter,2018,Blend + gated,OPS,0.0622,292
+Hitter,2018,Blend + gated,OVR,8.7637,292
+Hitter,2018,Blend + gated,Potential (best of next 3),9.0429,233
+Hitter,2018,Blend + gated,Projected OVR (next season),9.2227,211
+Hitter,2018,Blend,HR,5.7269,292
+Hitter,2018,Blend,OPS,0.0622,292
+Hitter,2018,Blend,OVR,8.5651,292
+Hitter,2018,Blend,Potential (best of next 3),9.0429,233
+Hitter,2018,Blend,Projected OVR (next season),9.2227,211
+Hitter,2018,Random forest,HR,5.731,292
+Hitter,2018,Random forest,OPS,0.0634,292
+Hitter,2018,Random forest,OVR,9.1884,292
+Hitter,2018,Random forest,Potential (best of next 3),9.0901,233
+Hitter,2018,Random forest,Projected OVR (next season),9.3507,211
+Hitter,2018,Linear (Ridge),HR,5.7881,292
+Hitter,2018,Linear (Ridge),OPS,0.0639,292
+Hitter,2018,Linear (Ridge),OVR,9.1507,292
+Hitter,2018,Linear (Ridge),Potential (best of next 3),9.1416,233
+Hitter,2018,Linear (Ridge),Projected OVR (next season),9.2464,211
+Hitter,2018,Previous season,HR,6.8596,292
+Hitter,2018,Previous season,OPS,0.0834,292
+Hitter,2018,Previous season,OVR,10.4452,292
+Hitter,2018,Previous season,Potential (best of next 3),11.3605,233
+Hitter,2018,Previous season,Projected OVR (next season),11.4171,211
+Pitcher,2013,Blend,ERA,1.0172,317
+Pitcher,2013,Blend,K%,3.024,317
+Pitcher,2013,Blend,OVR,6.2082,317
+Pitcher,2013,Blend,Potential (best of this + next 3),5.6088,317
+Pitcher,2013,Blend,Projected OVR (next season),6.3586,237
+Pitcher,2013,Blend,WHIP,0.1808,317
+Pitcher,2013,Random forest,ERA,1.0983,317
+Pitcher,2013,Random forest,K%,3.1624,317
+Pitcher,2013,Random forest,OVR,7.1388,317
+Pitcher,2013,Random forest,Potential (best of this + next 3),5.6972,317
+Pitcher,2013,Random forest,Projected OVR (next season),6.3882,237
+Pitcher,2013,Random forest,WHIP,0.1985,317
+Pitcher,2013,Linear (Ridge),ERA,1.124,317
+Pitcher,2013,Linear (Ridge),K%,3.1277,317
+Pitcher,2013,Linear (Ridge),OVR,6.5521,317
+Pitcher,2013,Linear (Ridge),Potential (best of this + next 3),5.5899,317
+Pitcher,2013,Linear (Ridge),Projected OVR (next season),6.4304,237
+Pitcher,2013,Linear (Ridge),WHIP,0.1911,317
+Pitcher,2013,Previous season,ERA,1.2036,317
+Pitcher,2013,Previous season,K%,3.5067,317
+Pitcher,2013,Previous season,OVR,7.5457,317
+Pitcher,2013,Previous season,Potential (best of this + next 3),7.1451,317
+Pitcher,2013,Previous season,Projected OVR (next season),7.6498,237
+Pitcher,2013,Previous season,WHIP,0.2133,317
+Pitcher,2014,Blend,ERA,1.0098,321
+Pitcher,2014,Blend,K%,3.3314,321
+Pitcher,2014,Blend,OVR,6.1589,321
+Pitcher,2014,Blend,Potential (best of this + next 3),5.4486,321
+Pitcher,2014,Blend,Projected OVR (next season),5.6408,245
+Pitcher,2014,Blend,WHIP,0.1648,321
+Pitcher,2014,Random forest,ERA,1.1529,321
+Pitcher,2014,Random forest,K%,3.5508,321
+Pitcher,2014,Random forest,OVR,6.5483,321
+Pitcher,2014,Random forest,Potential (best of this + next 3),5.433,321
+Pitcher,2014,Random forest,Projected OVR (next season),5.6776,245
+Pitcher,2014,Random forest,WHIP,0.1906,321
+Pitcher,2014,Linear (Ridge),ERA,1.1194,321
+Pitcher,2014,Linear (Ridge),K%,3.4494,321
+Pitcher,2014,Linear (Ridge),OVR,6.4953,321
+Pitcher,2014,Linear (Ridge),Potential (best of this + next 3),5.4798,321
+Pitcher,2014,Linear (Ridge),Projected OVR (next season),5.6694,245
+Pitcher,2014,Linear (Ridge),WHIP,0.1802,321
+Pitcher,2014,Previous season,ERA,1.1427,321
+Pitcher,2014,Previous season,K%,3.6014,321
+Pitcher,2014,Previous season,OVR,7.1028,321
+Pitcher,2014,Previous season,Potential (best of this + next 3),6.7819,321
+Pitcher,2014,Previous season,Projected OVR (next season),6.9837,245
+Pitcher,2014,Previous season,WHIP,0.1916,321
+Pitcher,2015,Blend,ERA,0.8753,312
+Pitcher,2015,Blend,K%,3.111,312
+Pitcher,2015,Blend,OVR,5.3942,312
+Pitcher,2015,Blend,Potential (best of this + next 3),5.0929,312
+Pitcher,2015,Blend,Projected OVR (next season),6.2107,242
+Pitcher,2015,Blend,WHIP,0.1392,312
+Pitcher,2015,Random forest,ERA,0.9504,312
+Pitcher,2015,Random forest,K%,3.1733,312
+Pitcher,2015,Random forest,OVR,6.2244,312
+Pitcher,2015,Random forest,Potential (best of this + next 3),5.1923,312
+Pitcher,2015,Random forest,Projected OVR (next season),6.2397,242
+Pitcher,2015,Random forest,WHIP,0.1511,312
+Pitcher,2015,Linear (Ridge),ERA,0.8964,312
+Pitcher,2015,Linear (Ridge),K%,3.0979,312
+Pitcher,2015,Linear (Ridge),OVR,5.6122,312
+Pitcher,2015,Linear (Ridge),Potential (best of this + next 3),5.0545,312
+Pitcher,2015,Linear (Ridge),Projected OVR (next season),6.2066,242
+Pitcher,2015,Linear (Ridge),WHIP,0.1447,312
+Pitcher,2015,Previous season,ERA,1.1563,312
+Pitcher,2015,Previous season,K%,3.2815,312
+Pitcher,2015,Previous season,OVR,6.5449,312
+Pitcher,2015,Previous season,Potential (best of this + next 3),6.7821,312
+Pitcher,2015,Previous season,Projected OVR (next season),7.3967,242
+Pitcher,2015,Previous season,WHIP,0.1764,312
+Pitcher,2016,Blend,ERA,0.9901,343
+Pitcher,2016,Blend,K%,3.2087,343
+Pitcher,2016,Blend,OVR,6.035,343
+Pitcher,2016,Blend,Potential (best of this + next 3),5.5743,343
+Pitcher,2016,Blend,Projected OVR (next season),6.8779,262
+Pitcher,2016,Blend,WHIP,0.1638,343
+Pitcher,2016,Random forest,ERA,1.0091,343
+Pitcher,2016,Random forest,K%,3.2629,343
+Pitcher,2016,Random forest,OVR,6.1574,343
+Pitcher,2016,Random forest,Potential (best of this + next 3),5.6006,343
+Pitcher,2016,Random forest,Projected OVR (next season),6.9389,262
+Pitcher,2016,Random forest,WHIP,0.164,343
+Pitcher,2016,Linear (Ridge),ERA,1.0263,343
+Pitcher,2016,Linear (Ridge),K%,3.3218,343
+Pitcher,2016,Linear (Ridge),OVR,6.2974,343
+Pitcher,2016,Linear (Ridge),Potential (best of this + next 3),5.6093,343
+Pitcher,2016,Linear (Ridge),Projected OVR (next season),6.813,262
+Pitcher,2016,Linear (Ridge),WHIP,0.1658,343
+Pitcher,2016,Previous season,ERA,1.241,343
+Pitcher,2016,Previous season,K%,3.5205,343
+Pitcher,2016,Previous season,OVR,7.2536,343
+Pitcher,2016,Previous season,Potential (best of this + next 3),7.4606,343
+Pitcher,2016,Previous season,Projected OVR (next season),7.9046,262
+Pitcher,2016,Previous season,WHIP,0.2099,343
+Pitcher,2017,Blend,ERA,1.0059,330
+Pitcher,2017,Blend,K%,3.3102,330
+Pitcher,2017,Blend,OVR,6.2545,330
+Pitcher,2017,Blend,Potential (best of this + next 3),5.7909,330
+Pitcher,2017,Blend,Projected OVR (next season),7.0482,249
+Pitcher,2017,Blend,WHIP,0.1666,330
+Pitcher,2017,Random forest,ERA,1.075,330
+Pitcher,2017,Random forest,K%,3.5039,330
+Pitcher,2017,Random forest,OVR,6.8879,330
+Pitcher,2017,Random forest,Potential (best of this + next 3),5.8485,330
+Pitcher,2017,Random forest,Projected OVR (next season),7.0683,249
+Pitcher,2017,Random forest,WHIP,0.1882,330
+Pitcher,2017,Linear (Ridge),ERA,1.0377,330
+Pitcher,2017,Linear (Ridge),K%,3.4472,330
+Pitcher,2017,Linear (Ridge),OVR,6.6364,330
+Pitcher,2017,Linear (Ridge),Potential (best of this + next 3),5.7788,330
+Pitcher,2017,Linear (Ridge),Projected OVR (next season),7.1325,249
+Pitcher,2017,Linear (Ridge),WHIP,0.1738,330
+Pitcher,2017,Previous season,ERA,1.2849,330
+Pitcher,2017,Previous season,K%,3.7324,330
+Pitcher,2017,Previous season,OVR,7.5152,330
+Pitcher,2017,Previous season,Potential (best of this + next 3),7.4939,330
+Pitcher,2017,Previous season,Projected OVR (next season),8.6386,249
+Pitcher,2017,Previous season,WHIP,0.2095,330
+Pitcher,2018,Blend,ERA,1.1294,340
+Pitcher,2018,Blend,K%,3.5961,340
+Pitcher,2018,Blend,OVR,6.8412,340
+Pitcher,2018,Blend,Potential (best of this + next 3),6.2765,340
+Pitcher,2018,Blend,Projected OVR (next season),6.7812,256
+Pitcher,2018,Blend,WHIP,0.19,340
+Pitcher,2018,Random forest,ERA,1.2199,340
+Pitcher,2018,Random forest,K%,3.7146,340
+Pitcher,2018,Random forest,OVR,7.0765,340
+Pitcher,2018,Random forest,Potential (best of this + next 3),6.2971,340
+Pitcher,2018,Random forest,Projected OVR (next season),6.7773,256
+Pitcher,2018,Random forest,WHIP,0.2031,340
+Pitcher,2018,Linear (Ridge),ERA,1.2752,340
+Pitcher,2018,Linear (Ridge),K%,3.6238,340
+Pitcher,2018,Linear (Ridge),OVR,7.2324,340
+Pitcher,2018,Linear (Ridge),Potential (best of this + next 3),6.3676,340
+Pitcher,2018,Linear (Ridge),Projected OVR (next season),6.8203,256
+Pitcher,2018,Linear (Ridge),WHIP,0.2034,340
+Pitcher,2018,Previous season,ERA,1.3484,340
+Pitcher,2018,Previous season,K%,4.0985,340
+Pitcher,2018,Previous season,OVR,8.3853,340
+Pitcher,2018,Previous season,Potential (best of this + next 3),8.0147,340
+Pitcher,2018,Previous season,Projected OVR (next season),8.3398,256
+Pitcher,2018,Previous season,WHIP,0.2296,340
+Hitter,2019,Blend + gated,HR,7.2306,281
+Hitter,2019,Blend + gated,OPS,0.0738,281
+Hitter,2019,Blend + gated,OVR,10.7046,281
+Hitter,2019,Blend + gated,Potential (best of next 3),9.601,193
+Hitter,2019,Blend,HR,7.2306,281
+Hitter,2019,Blend,OPS,0.0738,281
+Hitter,2019,Blend,OVR,10.1459,281
+Hitter,2019,Blend,Potential (best of next 3),9.601,193
+Hitter,2019,Random forest,HR,7.4231,281
+Hitter,2019,Random forest,OPS,0.0798,281
+Hitter,2019,Random forest,OVR,12.0641,281
+Hitter,2019,Random forest,Potential (best of next 3),9.7047,193
+Hitter,2019,Linear (Ridge),HR,7.0745,281
+Hitter,2019,Linear (Ridge),OPS,0.0835,281
+Hitter,2019,Linear (Ridge),OVR,11.9146,281
+Hitter,2019,Linear (Ridge),Potential (best of next 3),9.7617,193
+Hitter,2019,Previous season,HR,7.3203,281
+Hitter,2019,Previous season,OPS,0.083,281
+Hitter,2019,Previous season,OVR,10.8114,281
+Hitter,2019,Previous season,Potential (best of next 3),11.8497,193
+Hitter,2022,Blend + gated,HR,5.6953,282
+Hitter,2022,Blend + gated,OPS,0.0683,282
+Hitter,2022,Blend + gated,OVR,9.0603,282
+Hitter,2022,Blend + gated,Projected OVR (next season),9.1014,207
+Hitter,2022,Blend,HR,5.6953,282
+Hitter,2022,Blend,OPS,0.0683,282
+Hitter,2022,Blend,OVR,8.5887,282
+Hitter,2022,Blend,Projected OVR (next season),9.1014,207
+Hitter,2022,Random forest,HR,5.6177,282
+Hitter,2022,Random forest,OPS,0.0687,282
+Hitter,2022,Random forest,OVR,9.9326,282
+Hitter,2022,Random forest,Projected OVR (next season),9.1111,207
+Hitter,2022,Linear (Ridge),HR,5.831,282
+Hitter,2022,Linear (Ridge),OPS,0.0678,282
+Hitter,2022,Linear (Ridge),OVR,9.6986,282
+Hitter,2022,Linear (Ridge),Projected OVR (next season),9.1111,207
+Hitter,2022,Previous season,HR,6.7305,282
+Hitter,2022,Previous season,OPS,0.0878,282
+Hitter,2022,Previous season,OVR,10.6631,282
+Hitter,2022,Previous season,Projected OVR (next season),12.1932,207
+Hitter,2023,Blend + gated,HR,5.8316,284
+Hitter,2023,Blend + gated,OPS,0.0654,284
+Hitter,2023,Blend + gated,OVR,10.0282,284
+Hitter,2023,Blend + gated,Projected OVR (next season),8.4464,224
+Hitter,2023,Blend,HR,5.8316,284
+Hitter,2023,Blend,OPS,0.0654,284
+Hitter,2023,Blend,OVR,9.4718,284
+Hitter,2023,Blend,Projected OVR (next season),8.4464,224
+Hitter,2023,Random forest,HR,6.0077,284
+Hitter,2023,Random forest,OPS,0.0685,284
+Hitter,2023,Random forest,OVR,10.7218,284
+Hitter,2023,Random forest,Projected OVR (next season),8.6205,224
+Hitter,2023,Linear (Ridge),HR,5.6915,284
+Hitter,2023,Linear (Ridge),OPS,0.0687,284
+Hitter,2023,Linear (Ridge),OVR,10.4824,284
+Hitter,2023,Linear (Ridge),Projected OVR (next season),8.4688,224
+Hitter,2023,Previous season,HR,6.3732,284
+Hitter,2023,Previous season,OPS,0.0796,284
+Hitter,2023,Previous season,OVR,10.3838,284
+Hitter,2023,Previous season,Projected OVR (next season),11.0446,224
+Hitter,2024,Blend + gated,HR,5.4766,299
+Hitter,2024,Blend + gated,OPS,0.0688,299
+Hitter,2024,Blend + gated,OVR,9.2107,299
+Hitter,2024,Blend,HR,5.4766,299
+Hitter,2024,Blend,OPS,0.0688,299
+Hitter,2024,Blend,OVR,8.6522,299
+Hitter,2024,Random forest,HR,5.566,299
+Hitter,2024,Random forest,OPS,0.0704,299
+Hitter,2024,Random forest,OVR,10.0635,299
+Hitter,2024,Linear (Ridge),HR,5.4541,299
+Hitter,2024,Linear (Ridge),OPS,0.0703,299
+Hitter,2024,Linear (Ridge),OVR,9.7993,299
+Hitter,2024,Previous season,HR,6.3712,299
+Hitter,2024,Previous season,OPS,0.0855,299
+Hitter,2024,Previous season,OVR,10.7826,299
+Pitcher,2019,Blend,ERA,1.0808,347
+Pitcher,2019,Blend,K%,3.266,347
+Pitcher,2019,Blend,OVR,6.804,347
+Pitcher,2019,Blend,Potential (best of this + next 3),6.4496,347
+Pitcher,2019,Blend,WHIP,0.1841,347
+Pitcher,2019,Random forest,ERA,1.1051,347
+Pitcher,2019,Random forest,K%,3.4605,347
+Pitcher,2019,Random forest,OVR,7.2219,347
+Pitcher,2019,Random forest,Potential (best of this + next 3),6.4755,347
+Pitcher,2019,Random forest,WHIP,0.1932,347
+Pitcher,2019,Linear (Ridge),ERA,1.1069,347
+Pitcher,2019,Linear (Ridge),K%,3.4206,347
+Pitcher,2019,Linear (Ridge),OVR,7.1758,347
+Pitcher,2019,Linear (Ridge),Potential (best of this + next 3),6.487,347
+Pitcher,2019,Linear (Ridge),WHIP,0.1922,347
+Pitcher,2019,Previous season,ERA,1.365,347
+Pitcher,2019,Previous season,K%,3.6922,347
+Pitcher,2019,Previous season,OVR,7.9654,347
+Pitcher,2019,Previous season,Potential (best of this + next 3),7.6571,347
+Pitcher,2019,Previous season,WHIP,0.2223,347
+Pitcher,2022,Blend,ERA,1.1757,336
+Pitcher,2022,Blend,K%,3.5529,336
+Pitcher,2022,Blend,OVR,6.8095,336
+Pitcher,2022,Blend,Projected OVR (next season),6.4068,236
+Pitcher,2022,Blend,WHIP,0.1871,336
+Pitcher,2022,Random forest,ERA,1.2453,336
+Pitcher,2022,Random forest,K%,3.6349,336
+Pitcher,2022,Random forest,OVR,6.6667,336
+Pitcher,2022,Random forest,Projected OVR (next season),6.5042,236
+Pitcher,2022,Random forest,WHIP,0.2033,336
+Pitcher,2022,Linear (Ridge),ERA,1.2875,336
+Pitcher,2022,Linear (Ridge),K%,3.5309,336
+Pitcher,2022,Linear (Ridge),OVR,6.9821,336
+Pitcher,2022,Linear (Ridge),Projected OVR (next season),6.4153,236
+Pitcher,2022,Linear (Ridge),WHIP,0.2005,336
+Pitcher,2022,Previous season,ERA,1.303,336
+Pitcher,2022,Previous season,K%,4.0192,336
+Pitcher,2022,Previous season,OVR,8.119,336
+Pitcher,2022,Previous season,Projected OVR (next season),8.3347,236
+Pitcher,2022,Previous season,WHIP,0.215,336
+Pitcher,2023,Blend,ERA,0.9851,333
+Pitcher,2023,Blend,K%,3.0336,333
+Pitcher,2023,Blend,OVR,6.3544,333
+Pitcher,2023,Blend,Projected OVR (next season),5.9707,239
+Pitcher,2023,Blend,WHIP,0.1631,333
+Pitcher,2023,Random forest,ERA,1.013,333
+Pitcher,2023,Random forest,K%,3.158,333
+Pitcher,2023,Random forest,OVR,6.7778,333
+Pitcher,2023,Random forest,Projected OVR (next season),6.0502,239
+Pitcher,2023,Random forest,WHIP,0.1722,333
+Pitcher,2023,Linear (Ridge),ERA,0.9879,333
+Pitcher,2023,Linear (Ridge),K%,3.0978,333
+Pitcher,2023,Linear (Ridge),OVR,6.6967,333
+Pitcher,2023,Linear (Ridge),Projected OVR (next season),5.954,239
+Pitcher,2023,Linear (Ridge),WHIP,0.1655,333
+Pitcher,2023,Previous season,ERA,1.2904,333
+Pitcher,2023,Previous season,K%,3.4691,333
+Pitcher,2023,Previous season,OVR,7.4745,333
+Pitcher,2023,Previous season,Projected OVR (next season),7.7238,239
+Pitcher,2023,Previous season,WHIP,0.2111,333
+Pitcher,2024,Blend,ERA,1.0712,336
+Pitcher,2024,Blend,K%,3.0433,336
+Pitcher,2024,Blend,OVR,6.244,336
+Pitcher,2024,Blend,WHIP,0.1761,336
+Pitcher,2024,Random forest,ERA,1.1298,336
+Pitcher,2024,Random forest,K%,3.145,336
+Pitcher,2024,Random forest,OVR,6.5625,336
+Pitcher,2024,Random forest,WHIP,0.1956,336
+Pitcher,2024,Linear (Ridge),ERA,1.2233,336
+Pitcher,2024,Linear (Ridge),K%,3.0657,336
+Pitcher,2024,Linear (Ridge),OVR,6.756,336
+Pitcher,2024,Linear (Ridge),WHIP,0.1966,336
+Pitcher,2024,Previous season,ERA,1.2746,336
+Pitcher,2024,Previous season,K%,3.5809,336
+Pitcher,2024,Previous season,OVR,7.7738,336
+Pitcher,2024,Previous season,WHIP,0.2026,336
